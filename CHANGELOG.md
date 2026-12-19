@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+- **Découper la carte** ([#4](https://github.com/kaaribou/climat-holm/issues/4)) : nouvelle option de carte `show` (« Parties affichées » : `header`, `rooms`, `chart`, `add`), combinable avec `rooms` pour faire une carte d'en-tête et une carte par pièce. Par défaut tout est affiché, comme avant.
+- Une carte qui n'affiche qu'une pièce : la tuile devient la carte, demi-largeur par défaut dans les vues en sections.
+- Le détail d'une pièce s'adapte à la largeur de la carte (mise en page étroite dans une petite carte, et plus seulement sur un petit écran).
+- Traductions de la nouvelle option dans les 8 langues.
+
 ## 1.4.0
 - **Préréglages Confort, Éco, Hors-gel et Absent** (#3) sur chaque pièce et sur son thermostat `climate.holm_<pièce>`, utilisables même quand l'appareil n'a pas de préréglage. Températures dans les réglages (chauffage : Confort, Éco, Hors-gel ; clim : Confort, Éco ; hors-gel et absence arrêtent la clim). Le préréglage remplace le planning jusqu'à ce qu'on l'annule. Nouvelle action `climat_holm.set_preset` (une pièce, plusieurs, ou toutes).
 - **Correction d'après la sonde : sécurité de sens** (#3). Tant que la pièce n'a pas atteint sa consigne, la consigne envoyée n'est plus baissée en chauffage ni montée en clim : une clim murale qui lit trop bas au démarrage chauffe à pleine puissance.

@@ -36,7 +36,11 @@ Climat HOLM is a **Home Assistant** integration that drives your heaters, heat p
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.4.0
+### 🆕 What's new in 1.5.0
+
+- 🧩 **Split the card** ([#4](https://github.com/kaaribou/climat-holm/issues/4), idea by plveronese-stack): one card for the header (mode, away, stop all, profiles) and one card per room, to place anywhere in your dashboards, next to a shutter or a radiator. New **Parts shown** option (`show`); with a single room, the tile becomes the card. Without settings, the card stays exactly as before. See [Split the card](#split-the-card).
+
+### What's new in 1.4.0
 
 - 🎚️ **Comfort, Eco, Frost protection and Away presets** ([#3](https://github.com/kaaribou/climat-holm/issues/3), idea by Mimic33): in each room, and on its `climate.holm_<room>` thermostat, even if the real device has no presets. No need for a virtual thermostat just for that. Temperatures in the settings, for heating and cooling. See [Presets](#presets).
 - 🌡️ **The sensor correction no longer holds back start-up** ([#3](https://github.com/kaaribou/climat-holm/issues/3)): until the room reaches its setpoint, the setpoint sent is never lowered when heating (nor raised when cooling). A wall-mounted A/C that reads too low when it starts therefore heats at full power. See [Adjust the setpoint from the sensor](#adjust-the-setpoint-from-the-sensor).
@@ -185,12 +189,42 @@ The card always shows the wanted setpoint (21 °C in the example); the correctio
 
 Each range shows its mode, setpoint and options (e.g. “Fan · Speed 1 · Swing”). On the timelines, the colour follows the temperature (blue → amber → red when heating) and the mode: blue for A/C, cyan for dry, green for fan, hatching for off.
 
+### Split the card
+
+By default, the card shows everything: the header, the rooms, today's schedule and the "Add a room" button. To fit it into an existing dashboard, you can split it into several cards ([#4](https://github.com/kaaribou/climat-holm/issues/4)):
+
+![Split card: the header, then one card per room next to its radiator](docs/images/decoupee.png)
+
+*At the top, a card showing only the header; below, one card per room (Bureau, Chambre), each next to its radiator's tile.*
+
+- **Parts shown** (`show`): tick the parts the card should show.
+  - `header`: the header, with Heating / Cooling mode, Away, Stop all, profiles and the settings wheel;
+  - `rooms`: the room tiles;
+  - `chart`: the **Today's schedule** chart;
+  - `add`: the **Add a room** button.
+
+  Nothing ticked = everything, as before.
+- **Rooms shown** (`rooms`): the rooms of this card. With a single room and nothing else, **the tile becomes the card** (no frame within a frame), and the card takes half the width in sections views.
+- Tapping a room opens its detail **in this card** (setpoint, Auto / Manual / Off, presets, schedule), with a narrow layout if the card is small; "‹" goes back to the tile.
+- All cards stay in sync: they read the same integration settings, nothing is duplicated.
+
+```yaml
+# header only
+- type: custom:holm-climat-card
+  show: [header]
+# one card per room (pick it in the editor: its ID is written here)
+- type: custom:holm-climat-card
+  show: [rooms]
+  rooms: [6f47ee4040]
+```
+
 ### Card options
 
 | Option | Description | Default |
 |---|---|---|
 | `language` | Card language: `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`, `pl` | the profile's |
 | `title` | Header title | Heating / Air conditioning |
+| `show` | Parts shown: `header`, `rooms`, `chart`, `add` (see [Split the card](#split-the-card)) | all |
 | `rooms` | Limit the card to some rooms | all |
 | `theme` | `auto`, `dark`, `light` or `theme` (your theme's colours) | `auto` |
 | `day_chart` | **Today's schedule** chart: `collapsed` (opens with a click), `open` or `hide` | `collapsed` |

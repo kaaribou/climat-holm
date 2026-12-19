@@ -17,6 +17,10 @@
     "Langue": ["Language", "Sprache", "Idioma", "Lingua", "Taal", "Idioma", "Język"],
     "Titre": ["Title", "Titel", "Título", "Titolo", "Titel", "Título", "Tytuł"],
     "Titre (optionnel)": ["Title (optional)", "Titel (optional)", "Título (opcional)", "Titolo (facoltativo)", "Titel (optioneel)", "Título (opcional)", "Tytuł (opcjonalnie)"],
+    "Parties affichées (aucune cochée = toutes)": ["Parts shown (none ticked = all)", "Angezeigte Bereiche (keiner angehakt = alle)", "Partes mostradas (ninguna marcada = todas)", "Parti mostrate (nessuna selezionata = tutte)", "Getoonde onderdelen (niets aangevinkt = alles)", "Partes mostradas (nenhuma marcada = todas)", "Wyświetlane części (nic nie zaznaczone = wszystkie)"],
+    "En-tête (mode, absence, tout arrêter, profils)": ["Header (mode, away, stop all, profiles)", "Kopfbereich (Modus, Abwesenheit, alles aus, Profile)", "Encabezado (modo, ausencia, apagar todo, perfiles)", "Intestazione (modalità, assenza, spegni tutto, profili)", "Kop (modus, afwezig, alles uit, profielen)", "Cabeçalho (modo, ausência, desligar tudo, perfis)", "Nagłówek (tryb, nieobecność, wyłącz wszystko, profile)"],
+    "Pièces": ["Rooms", "Räume", "Estancias", "Stanze", "Kamers", "Divisões", "Pokoje"],
+    "Bouton « Ajouter une pièce »": ["“Add a room” button", "Schaltfläche „Raum hinzufügen“", "Botón «Añadir una estancia»", "Pulsante «Aggiungi una stanza»", "Knop „Kamer toevoegen”", "Botão «Adicionar uma divisão»", "Przycisk „Dodaj pokój”"],
     "Nom": ["Name", "Name", "Nombre", "Nome", "Naam", "Nome", "Nazwa"],
     "Nom affiché": ["Display name", "Anzeigename", "Nombre mostrado", "Nome visualizzato", "Weergavenaam", "Nome apresentado", "Wyświetlana nazwa"],
     "Icône": ["Icon", "Symbol", "Icono", "Icona", "Pictogram", "Ícone", "Ikona"],
@@ -255,7 +259,7 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.4.0";
+  const VERSION = "1.5.0";
   const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof v === "string" ? _(v) : v && typeof v === "object" ? _T(v) : v; } });
   const DAY_S_RAW = { mon: _("Lun"), tue: _("Mar"), wed: _("Mer"), thu: _("Jeu"), fri: _("Ven"), sat: _("Sam"), sun: _("Dim") };
@@ -380,7 +384,11 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       this._render();
     }
     getCardSize() { return 8; }
-    getGridOptions() { return { columns: 12, min_columns: 6, rows: "auto" }; }
+    getGridOptions() {
+      // #4 : une carte qui n'affiche qu'une pièce tient sur une demi-largeur dans les vues en sections
+      const c = this._config || {}, one = Array.isArray(c.rooms) && c.rooms.length === 1 && !this._part("header");
+      return one ? { columns: 6, min_columns: 3, rows: "auto" } : { columns: 12, min_columns: 6, rows: "auto" };
+    }
 
     set hass(hass) {
       const first = !this._hass;
@@ -461,6 +469,8 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       return d.rooms.filter((r) => !only || !only.length || only.includes(r.id));
     }
     _room(id) { return this._data && this._data.rooms.find((r) => r.id === id); }
+    // #4 : parties affichées (en-tête, pièces, graphique, bouton d'ajout) ; par défaut toutes, comme avant
+    _part(p) { const sh = this._config.show; return !Array.isArray(sh) || !sh.length || sh.includes(p); }
     get _cool() { return this._data && this._data.global.season === "cool"; }
     // ce que savent faire les appareils d'une pièce (union)
     _caps(room) {
@@ -531,6 +541,9 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       v.classList.toggle("anim", this._anim);
       if (this._view.name === "day") this._bindDay();
       if (this._view.name === "home") this._bindDc();
+      // #4 : une seule pièce, sans rien d'autre : la tuile devient la carte (pas de cadre dans le cadre)
+      const solo = this._view.name === "home" && !!this._data && !this._error && !this._part("header") && !this._part("chart") && !this._part("add") && this._rooms().length === 1;
+      this.toggleAttribute("solo", solo);
       if (this._view.name === "edit" || this._view.name === "settings") this._mountForm();
     }
     // texte de l'ajustement d'après la sonde (#2) : « Sonde 21,0° · correction +1,5° »
@@ -657,7 +670,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
         : g.all_off ? _("Tout est arrêté")
           : g.away ? _("Absence") + (g.away_until ? _(" jusqu'à {t}", { t: dayOf(g.away_until) + timeOf(g.away_until) }) : "")
             : `${_("Profil {p}", { p: esc(g.profile) })}${heatingN ? ` · ${_(g.season === "cool" ? (heatingN > 1 ? _("{n} pièces en refroidissement") : _("{n} pièce en refroidissement")) : (heatingN > 1 ? _("{n} pièces en chauffe") : _("{n} pièce en chauffe")), { n: heatingN })}` : ""}`;
-      return `
+      const header = `
         <div class="hd">
           <div class="hic ${g.season === "cool" ? "cool" : "heat"}${g.running && heatingN ? " live" : ""}"><ha-icon icon="${g.season === "cool" ? "mdi:snowflake" : "mdi:fire"}"></ha-icon></div>
           <div class="ht"><b>${esc(title)}</b><small>${sub}</small></div>
@@ -675,9 +688,12 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
           ${this._pedit ? `<span class="pin"><input id="pname" placeholder="${this._pedit.op === "rename" ? esc(this._pedit.name) : _("Nouveau profil")}" value="${this._pedit.op === "rename" ? esc(this._pedit.name) : ""}" maxlength="30"><button class="mini" data-a="pok"><ha-icon icon="mdi:check"></ha-icon></button><button class="mini" data-a="pcancel"><ha-icon icon="mdi:close"></ha-icon></button></span>`
           : `<button class="pchip add" data-a="padd" title="${_("Nouveau profil (copie du profil actif)")}"><ha-icon icon="mdi:plus"></ha-icon></button>${d.profiles.length ? `<button class="pchip add" data-a="pmenu" title="${_("Renommer / supprimer le profil actif")}"><ha-icon icon="mdi:pencil-outline"></ha-icon></button>` : ""}`}
         </div>
-        ${this._pmenu ? `<div class="pmenu"><span>${_("Profil « {p} »", { p: esc(g.profile) })}</span><button class="mini txt" data-a="prename">${_("Renommer")}</button><button class="mini txt danger" data-a="pdelete"${d.profiles.length < 2 ? " disabled" : ""}>${_("Supprimer")}</button><button class="mini" data-a="pmenu"><ha-icon icon="mdi:close"></ha-icon></button></div>` : ""}
-        ${rooms.length ? `<div class="grid">${rooms.map((room, i) => this._tile(room, i)).join("")}</div>${this._dayChart(rooms)}` : this._empty("mdi:home-thermometer-outline", _("Aucune pièce pour l'instant"), d.has_climate_scheduler ? `<button class="pbtn" data-a="import">${_("Importer depuis Climate Scheduler")}</button>` : "")}
-        <button class="add" data-a="new"><ha-icon icon="mdi:plus"></ha-icon>${_("Ajouter une pièce")}</button>`;
+        ${this._pmenu ? `<div class="pmenu"><span>${_("Profil « {p} »", { p: esc(g.profile) })}</span><button class="mini txt" data-a="prename">${_("Renommer")}</button><button class="mini txt danger" data-a="pdelete"${d.profiles.length < 2 ? " disabled" : ""}>${_("Supprimer")}</button><button class="mini" data-a="pmenu"><ha-icon icon="mdi:close"></ha-icon></button></div>` : ""}`;
+      const empty = this._empty("mdi:home-thermometer-outline", _("Aucune pièce pour l'instant"), d.has_climate_scheduler ? `<button class="pbtn" data-a="import">${_("Importer depuis Climate Scheduler")}</button>` : "");
+      return (this._part("header") ? header : "")
+        + (this._part("rooms") ? (rooms.length ? `<div class="grid">${rooms.map((room, i) => this._tile(room, i)).join("")}</div>` : empty) : "")
+        + (this._part("chart") && rooms.length ? this._dayChart(rooms) : "")
+        + (this._part("add") ? `<button class="add" data-a="new"><ha-icon icon="mdi:plus"></ha-icon>${_("Ajouter une pièce")}</button>` : "");
     }
 
     _status(room) {
@@ -1117,6 +1133,8 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       :host([data-tone="light"]) ha-card { --ink: 15,23,42; --tx: #0f172a; --tx2: rgba(15,23,42,.6); --hi: #0f172a;
         background: linear-gradient(160deg, rgba(255,255,255,.97), rgba(241,245,249,.98)); box-shadow: 0 10px 30px rgba(15,23,42,.1); }
       :host([data-tone="theme"]) ha-card { --tx: var(--primary-text-color); --tx2: var(--secondary-text-color); --hi: var(--primary-text-color); background: var(--ha-card-background, var(--card-background-color)); }
+      :host([solo]) ha-card { padding: 0; } :host([solo]) .glow { display: none; }
+      :host([solo]) .tile { border-radius: inherit; min-height: 100%; } :host([solo]) .grid { height: 100%; }
       .glow { position: absolute; inset: -40% -20% auto auto; width: 70%; height: 70%; pointer-events: none; background: radial-gradient(closest-side, rgba(var(--acc), .16), transparent); filter: blur(10px); }
       button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
       button:disabled { opacity: .35; cursor: default; }
@@ -1173,6 +1191,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       .pmenu span { flex: 1; }
       /* tuiles */
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+      .view > .dch:first-child { margin-top: 0; }
       .dch { margin-top: 12px; border-radius: 18px; background: rgba(var(--ink), .04); box-shadow: inset 0 0 0 1px rgba(var(--ink), .07); overflow: hidden; }
       .dch-h { width: 100%; display: flex; align-items: center; gap: 8px; padding: 11px 14px; color: var(--tx); text-align: left; }
       .dch-h > ha-icon { --mdc-icon-size: 18px; color: var(--tx2); } .dch-h b { font-size: 13.5px; } .dch-h small { flex: 1; font-size: 12px; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1300,6 +1319,9 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       .toast { position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 20px); max-width: calc(100% - 30px); padding: 9px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 700; color: #fff; background: rgba(15,23,42,.92); box-shadow: 0 8px 24px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .3s, transform .35s cubic-bezier(.3,1.4,.5,1); z-index: 5; text-align: center; }
       .toast.show { opacity: 1; transform: translate(-50%, 0); } .toast.bad { background: #b91c1c; }
       @media (max-width: 420px) { .thermo { grid-template-columns: 1fr; justify-items: center; } .setp { align-items: center; } .hours { padding: 0 24px 0 50px; } }
+      /* #4 : carte étroite (une pièce par carte) : même mise en page que sur un petit écran */
+      ha-card { container-type: inline-size; }
+      @container (max-width: 420px) { .thermo { grid-template-columns: 1fr; justify-items: center; } .setp { align-items: center; } .hours { padding: 0 24px 0 50px; } }
       @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }`;
     }
   }
@@ -1317,17 +1339,22 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       f.schema = [
         langField(),
         { name: "title", selector: { text: {} } },
+        { name: "show", selector: { select: { multiple: true, mode: "list", options: [
+          { value: "header", label: _("En-tête (mode, absence, tout arrêter, profils)") }, { value: "rooms", label: _("Pièces") },
+          { value: "chart", label: _("Programmation du jour") }, { value: "add", label: _("Bouton « Ajouter une pièce »") },
+        ] } } },
         { name: "rooms", selector: { select: { multiple: true, mode: "list", options: rooms.map((r) => ({ value: r.id, label: r.name })) } } },
         { name: "day_chart", selector: { select: { mode: "dropdown", options: [{ value: "collapsed", label: _("Replié (s'ouvre d'un clic)") }, { value: "open", label: _("Ouvert") }, { value: "hide", label: _("Masqué") }] } } },
         { name: "theme", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: _("Automatique (clair / sombre)") }, { value: "dark", label: _("Sombre") }, { value: "light", label: _("Clair") }, { value: "theme", label: _("Couleurs de mon thème") }] } } },
       ];
-      const L = { language: _("Langue"), title: _("Titre (vide = Chauffage / Climatisation)"), rooms: _("Pièces affichées (aucune cochée = toutes)"), theme: _("Apparence"), day_chart: _("Graphique de la journée") };
+      const L = { language: _("Langue"), title: _("Titre (vide = Chauffage / Climatisation)"), rooms: _("Pièces affichées (aucune cochée = toutes)"), show: _("Parties affichées (aucune cochée = toutes)"), theme: _("Apparence"), day_chart: _("Graphique de la journée") };
       f.computeLabel = (s) => L[s.name] || s.name;
       f.data = this._data();
       f.addEventListener("value-changed", (e) => {
         const v = { ...e.detail.value };
         if (!v.title) delete v.title;
         if (!v.rooms || !v.rooms.length) delete v.rooms;
+        if (!v.show || !v.show.length || v.show.length === 4) delete v.show;
         if (v.theme === "auto") delete v.theme;
         if (!v.day_chart || v.day_chart === "collapsed") delete v.day_chart;
         if (!v.language) delete v.language;

@@ -35,7 +35,11 @@ Climat HOLM est une intégration **Home Assistant** qui pilote vos radiateurs, p
 | ![Saison clim](docs/images/clim.png) | ![Options d'un créneau](docs/images/options.png) |
 
 
-### 🆕 Nouveautés de la 1.4.0
+### 🆕 Nouveautés de la 1.5.0
+
+- 🧩 **Découper la carte** ([#4](https://github.com/kaaribou/climat-holm/issues/4), idée de plveronese-stack) : une carte pour l'en-tête (mode, absence, tout arrêter, profils) et une carte par pièce, à placer où vous voulez dans vos tableaux de bord, à côté d'un volet ou d'un radiateur. Nouvelle option **Parties affichées** (`show`) ; avec une seule pièce, la tuile devient la carte. Sans réglage, la carte reste exactement comme avant. Voir [Découper la carte](#découper-la-carte).
+
+### Nouveautés de la 1.4.0
 
 - 🎚️ **Préréglages Confort, Éco, Hors-gel et Absent** ([#3](https://github.com/kaaribou/climat-holm/issues/3), idée de Mimic33) : dans chaque pièce, et sur son thermostat `climate.holm_<pièce>`, même si l'appareil réel n'a aucun préréglage. Plus besoin d'un thermostat virtuel juste pour ça. Températures dans les réglages, chauffage et clim. Voir [Préréglages](#préréglages).
 - 🌡️ **La correction d'après la sonde ne freine plus le démarrage** ([#3](https://github.com/kaaribou/climat-holm/issues/3)) : tant que la pièce n'a pas atteint sa consigne, la consigne envoyée n'est plus jamais baissée en chauffage (ni montée en clim). Une clim murale qui lit trop bas au démarrage chauffe donc à pleine puissance. Voir [Ajuster la consigne d'après la sonde](#ajuster-la-consigne-daprès-la-sonde).
@@ -184,12 +188,42 @@ La carte affiche toujours la consigne voulue (21 °C dans l'exemple) ; la correc
 
 Chaque plage affiche son mode, sa consigne et ses options (ex. « Ventil. · Vitesse 1 · Balayage »). Sur les frises, la couleur suit la température (bleu → ambre → rouge en chauffage) et le mode : bleu pour la clim, cyan pour la déshumidification, vert pour la ventilation, hachures pour l'arrêt.
 
+### Découper la carte
+
+Par défaut, la carte affiche tout : l'en-tête, les pièces, la programmation du jour et le bouton « Ajouter une pièce ». Pour l'intégrer dans un tableau de bord existant, vous pouvez la découper en plusieurs cartes ([#4](https://github.com/kaaribou/climat-holm/issues/4)) :
+
+![Carte découpée : l'en-tête, puis une carte par pièce à côté de son radiateur](docs/images/decoupee.png)
+
+*En haut, une carte qui n'affiche que l'en-tête ; dessous, une carte par pièce (Bureau, Chambre), chacune à côté de la tuile de son radiateur.*
+
+- **Parties affichées** (`show`) : cochez celles que la carte doit montrer.
+  - `header` : l'en-tête, avec le mode Chauffage / Clim, Absence, Tout arrêter, les profils et la roue des réglages ;
+  - `rooms` : les tuiles des pièces ;
+  - `chart` : le graphique **Programmation du jour** ;
+  - `add` : le bouton **Ajouter une pièce**.
+
+  Aucune case cochée = tout, comme avant.
+- **Pièces affichées** (`rooms`) : les pièces de cette carte. Avec une seule pièce et rien d'autre, **la tuile devient la carte** (pas de cadre dans le cadre), et la carte prend une demi-largeur dans les vues en sections.
+- Un toucher sur une pièce ouvre son détail **dans cette carte** (consigne, Auto / Manuel / Arrêt, préréglages, planning), en mise en page étroite si la carte est petite ; « ‹ » revient à la tuile.
+- Toutes les cartes restent synchronisées : elles lisent les mêmes réglages de l'intégration, rien n'est dupliqué.
+
+```yaml
+# l'en-tête seul
+- type: custom:holm-climat-card
+  show: [header]
+# une carte par pièce (choisissez-la dans l'éditeur : son identifiant est inscrit ici)
+- type: custom:holm-climat-card
+  show: [rooms]
+  rooms: [6f47ee4040]
+```
+
 ### Options de la carte
 
 | Option | Description | Par défaut |
 |---|---|---|
 | `language` | Langue de la carte : `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`, `pl` | celle du profil |
 | `title` | Titre de l'en-tête | Chauffage / Climatisation |
+| `show` | Parties affichées : `header`, `rooms`, `chart`, `add` (voir [Découper la carte](#découper-la-carte)) | toutes |
 | `rooms` | Limiter la carte à certaines pièces | toutes |
 | `theme` | `auto`, `dark`, `light` ou `theme` (couleurs de votre thème) | `auto` |
 | `day_chart` | Graphique **Programmation du jour** : `collapsed` (replié, s'ouvre d'un clic), `open` (ouvert) ou `hide` (masqué) | `collapsed` |
