@@ -36,7 +36,18 @@ Climat HOLM is a **Home Assistant** integration that drives your heaters, heat p
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.5.0
+### 🆕 What's new in 1.6.0
+
+- 🗓️ **Day types driven by Home Assistant** ([#5](https://github.com/kaaribou/climat-holm/issues/5), idea by kurtenweb): Work day, Before a day off, Day off… A Home Assistant entity picks today's day type, for the whole house or room by room (guest mode, presence…). See [Day types](#day-types).
+- ❄️ **Separate heating / cooling schedules** and a **season that follows an entity** (a shared central unit…). See [Heating and cooling](#heating-and-cooling-separate-schedules).
+- 🔌 **Off by setpoint** for systems with a shared central unit: a room turns off with 0 °C instead of the Off mode. See [Off by setpoint](#off-by-setpoint-shared-central-unit).
+- Restart Home Assistant after updating.
+
+| A room's day types | A day type |
+|---|---|
+| ![Day types](docs/images/journees-types-en.png) | ![A day type](docs/images/journee-type-en.png) |
+
+### What's new in 1.5.0
 
 - 🧩 **Split the card** ([#4](https://github.com/kaaribou/climat-holm/issues/4), idea by plveronese-stack): one card for the header (mode, away, stop all, profiles) and one card per room, to place anywhere in your dashboards, next to a shutter or a radiator. New **Parts shown** option (`show`); with a single room, the tile becomes the card. Without settings, the card stays exactly as before. See [Split the card](#split-the-card).
 
@@ -189,6 +200,67 @@ The card always shows the wanted setpoint (21 °C in the example); the correctio
 
 Each range shows its mode, setpoint and options (e.g. “Fan · Speed 1 · Swing”). On the timelines, the colour follows the temperature (blue → amber → red when heating) and the mode: blue for A/C, cyan for dry, green for fan, hatching for off.
 
+### Day types
+
+Instead of a schedule per day of the week, a room can follow **day types** that Home Assistant picks for you: Work day, Before a day off, Day off, Before a work day… A Friday is no longer necessarily the eve of a weekend: a Sunday followed by a bank-holiday Monday automatically gets **Day off**. Climat HOLM applies the setpoints; Home Assistant keeps all the calendar, leave and bank-holiday logic.
+
+**1. Create the day types**: ⚙️ **General settings** → **Day types** section → **+**. Tap a day type to **rename** or **delete** it; a new day type is a copy of the selected one.
+
+**2. Say which one applies**: on the same page, **Day types** part of the form:
+
+| Setting | Purpose |
+|---|---|
+| **Entity giving the day type** | An entity whose state names the day, e.g. `sensor.day_profile`, an `input_select`… |
+| **States → “Work day”**, **States → “Day off”**… | For each day type, the entity states that pick it (list suggested from the entity, or free input). A state equal to a day type's name picks it too. |
+| **Day type if the entity is unavailable** | Day type used when the entity is unavailable or in an unexpected state. |
+
+**3. Switch the room to day types**: room settings → **Schedule and day types** → **Schedule type**: *By day types (from an entity)*.
+
+![A room's day types](docs/images/journees-types-en.png)
+
+| Element | What it means |
+|---|---|
+| **Heating · Before a day off** (under the setpoint, and on the tile) | The season and the day type applied today. |
+| **Day types · Heating** | The room's day types, each with its 0 h–24 h timeline. |
+| **today** (highlighted row) | Today's day type; the white line marks the current time. |
+| **Heating / Cooling** (above the list) | With separate schedules: the season whose day types you are viewing, without changing the active season. |
+
+Tap a day type to open it in the editor, even if it isn't today's:
+
+![Day type editor](docs/images/journee-type-en.png)
+
+- the tabs at the top switch between day types;
+- the timeline, handles and slot panel work as for a weekday;
+- **before the first slot, the room is off**: a day type doesn't depend on the day before. To heat from midnight, add a slot at 00:00;
+- **Copy this day type to** the other day types, **Also apply the day types to** other rooms using day types.
+
+On the overview, each tile shows its day type:
+
+![Tiles with the day type](docs/images/journees-tuiles-en.png)
+
+**A different entity for one room**: room settings → **Context for this room only**: its entity (empty = the house one), its table and its default day type. For example the guest room follows `input_boolean.guest_mode` (*on* → “Guests”, *off* → “Off”), the garage follows your presence, while the rest of the house follows `sensor.day_profile`.
+
+Example: the main bedroom from issue #5.
+
+| Day type | Slots |
+|---|---|
+| Work day | 06:00 → 19 °C · 18:00 → 21 °C · 20:00 → Off |
+| Before a day off | 06:00 → 19 °C · 18:00 → 21 °C · 21:00 → Off |
+| Day off | 08:00 → 21 °C · 21:00 → Off |
+| Before a work day | 08:00 → 21 °C · 20:00 → Off |
+
+Profiles (Normal, Holidays…) only apply to rooms scheduled by day of the week; overrides, boost, presets, away and windows apply to every room, as before.
+
+### Heating and cooling: separate schedules
+
+Room settings → **Separate heating / cooling schedules**: the room keeps two sets of schedules (by day of the week or by day types), and the active season's one applies. When you tick the option, the cooling schedules start as a copy of the heating ones. In the room, the **Heating / Cooling** choice above the schedule lets you view and edit the other season without activating it.
+
+**Season from an entity**: ⚙️ **General settings** → **Season from an entity**. Pick the entity (e.g. your central unit's mode) and the states meaning **Heating** or **Cooling**; empty, the `heat` and `cool` states of a `climate` entity are recognised as they are. Every room switches season with it, and the card's Heating / Cooling selector is greyed out (its tooltip names the followed entity).
+
+### Off by setpoint (shared central unit)
+
+On some ducted systems (Aldes T.One…), the central unit sets the mode for the whole house and a room turns off with a 0 °C setpoint. Room settings → **Turn off with a setpoint of**: when off (“Off” slot, open window, Turn everything off…), Climat HOLM leaves the device in its mode and sends it this setpoint instead of the Off mode. Empty: Off mode, as before.
+
 ### Split the card
 
 By default, the card shows everything: the header, the rooms, today's schedule and the "Add a room" button. To fit it into an existing dashboard, you can split it into several cards ([#4](https://github.com/kaaribou/climat-holm/issues/4)):
@@ -246,7 +318,7 @@ For each room, the first rule that applies wins:
 | 6 | **Away** | Away temperature (or A/C off) |
 | 7 | Room in **Manual** | Manual mode setpoint, mode and options |
 | 8 | Temporary setpoint (+/-, next slot) | Until the next slot |
-| 9 | Active profile's **schedule** | Current slot |
+| 9 | **Schedule**: today's day type (rooms using day types) or the active profile, of the season if schedules are separate | Current slot |
 
 Climat HOLM only sends a command when something changes, and respects each device's limits (min / max temperatures, step, available modes and options).
 
@@ -256,7 +328,7 @@ Climat HOLM only sends a command when something changes, and respects each devic
 
 | Entity | Role |
 |---|---|
-| `climate.holm_<room>` | Room thermostat: Auto / season / Off, setpoint, Comfort, Eco, Frost protection, Away and Boost presets. Attributes: source, override end, next change, open window, profile |
+| `climate.holm_<room>` | Room thermostat: Auto / season / Off, setpoint, Comfort, Eco, Frost protection, Away and Boost presets. Attributes: source, override end, next change, open window, profile, season, day type (`daytype`) |
 | `switch.climat_holm_programmation` | Turns all scheduling on / pauses it |
 | `switch.climat_holm_absence` | Away mode |
 | `switch.climat_holm_tout_arreter` | General stop |
@@ -307,6 +379,8 @@ From the card (⚙️) or **Settings → Devices & services → Climat HOLM → 
 | Turn the A/C off while away | yes |
 | Comfort · Eco · Frost protection presets (heating) | 19.5 · 17 · 7 °C |
 | Comfort · Eco presets (cooling) | 24 · 26 °C |
+| Day types, context entity, table and default day type (card, ⚙️) | none |
+| Season from an entity (card, ⚙️) | no |
 
 ---
 

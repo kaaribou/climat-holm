@@ -167,6 +167,39 @@
     "Créer la pièce": ["Create the room", "Raum erstellen", "Crear la estancia", "Crea la stanza", "Kamer aanmaken", "Criar a divisão", "Utwórz pokój"],
     "Confirmer la suppression": ["Confirm deletion", "Löschen bestätigen", "Confirmar la eliminación", "Conferma l'eliminazione", "Verwijderen bevestigen", "Confirmar a eliminação", "Potwierdź usunięcie"],
     "Supprimer la pièce": ["Delete the room", "Raum löschen", "Eliminar la estancia", "Elimina la stanza", "Kamer verwijderen", "Eliminar a divisão", "Usuń pokój"],
+    "Journées types": ["Day types", "Tagestypen", "Tipos de día", "Tipi di giornata", "Dagtypes", "Tipos de dia", "Typy dni"],
+    "Journées types · {s}": ["Day types · {s}", "Tagestypen · {s}", "Tipos de día · {s}", "Tipi di giornata · {s}", "Dagtypes · {s}", "Tipos de dia · {s}", "Typy dni · {s}"],
+    "Nouvelle journée type": ["New day type", "Neuer Tagestyp", "Nuevo tipo de día", "Nuovo tipo di giornata", "Nieuw dagtype", "Novo tipo de dia", "Nowy typ dnia"],
+    "Nouvelle journée type (copie de la journée choisie)": ["New day type (copy of the selected one)", "Neuer Tagestyp (Kopie des gewählten)", "Nuevo tipo de día (copia del elegido)", "Nuovo tipo di giornata (copia di quello scelto)", "Nieuw dagtype (kopie van het gekozen)", "Novo tipo de dia (cópia do escolhido)", "Nowy typ dnia (kopia wybranego)"],
+    "Journée type « {p} »": ["Day type “{p}”", "Tagestyp „{p}“", "Tipo de día «{p}»", "Tipo di giornata «{p}»", "Dagtype „{p}”", "Tipo de dia «{p}»", "Typ dnia „{p}”"],
+    "Journée type créée": ["Day type created", "Tagestyp erstellt", "Tipo de día creado", "Tipo di giornata creato", "Dagtype gemaakt", "Tipo de dia criado", "Utworzono typ dnia"],
+    "Journée type renommée": ["Day type renamed", "Tagestyp umbenannt", "Tipo de día renombrado", "Tipo di giornata rinominato", "Dagtype hernoemd", "Tipo de dia renomeado", "Zmieniono nazwę typu dnia"],
+    "Journée type supprimée": ["Day type deleted", "Tagestyp gelöscht", "Tipo de día eliminado", "Tipo di giornata eliminato", "Dagtype verwijderd", "Tipo de dia eliminado", "Usunięto typ dnia"],
+    "Créez des journées types (Travail, Repos…) puis associez-les aux états d'une entité : chaque pièce en « Planning par journées types » applique celle du jour.": ["Create day types (Work, Day off…) then link them to the states of an entity: each room on “Plan by day types” uses today's one.", "Legen Sie Tagestypen an (Arbeit, Frei…) und verknüpfen Sie sie mit den Zuständen einer Entität: Jeder Raum mit „Plan nach Tagestypen“ nutzt den heutigen.", "Cree tipos de día (Trabajo, Descanso…) y asócielos a los estados de una entidad: cada habitación en «Plan por tipos de día» aplica el de hoy.", "Create i tipi di giornata (Lavoro, Riposo…) e associateli agli stati di un'entità: ogni stanza con «Programma per tipi di giornata» applica quello di oggi.", "Maak dagtypes (Werk, Vrij…) en koppel ze aan de toestanden van een entiteit: elke ruimte op „Planning per dagtype” gebruikt het dagtype van vandaag.", "Crie tipos de dia (Trabalho, Folga…) e associe-os aos estados de uma entidade: cada divisão em «Planeamento por tipos de dia» aplica o de hoje.", "Utwórz typy dni (Praca, Wolne…) i powiąż je ze stanami encji: każde pomieszczenie z „Harmonogramem wg typów dni” stosuje dzisiejszy."],
+    "Entité qui donne la journée type": ["Entity giving the day type", "Entität, die den Tagestyp liefert", "Entidad que da el tipo de día", "Entità che indica il tipo di giornata", "Entiteit die het dagtype geeft", "Entidade que dá o tipo de dia", "Encja podająca typ dnia"],
+    "États → « {d} »": ["States → “{d}”", "Zustände → „{d}“", "Estados → «{d}»", "Stati → «{d}»", "Toestanden → „{d}”", "Estados → «{d}»", "Stany → „{d}”"],
+    "Journée type si l'entité est indisponible": ["Day type if the entity is unavailable", "Tagestyp, wenn die Entität nicht verfügbar ist", "Tipo de día si la entidad no está disponible", "Tipo di giornata se l'entità non è disponibile", "Dagtype als de entiteit niet beschikbaar is", "Tipo de dia se a entidade estiver indisponível", "Typ dnia, gdy encja jest niedostępna"],
+    "Saison suivant une entité": ["Season from an entity", "Saison nach einer Entität", "Temporada según una entidad", "Stagione da un'entità", "Seizoen volgens een entiteit", "Estação segundo uma entidade", "Sezon według encji"],
+    "Entité qui donne la saison (ex. la centrale)": ["Entity giving the season (e.g. the central unit)", "Entität, die die Saison liefert (z. B. die Zentrale)", "Entidad que da la temporada (p. ej. la central)", "Entità che indica la stagione (es. la centrale)", "Entiteit die het seizoen geeft (bijv. de centrale)", "Entidade que dá a estação (ex. a central)", "Encja podająca sezon (np. centrala)"],
+    "États → Chauffage": ["States → Heating", "Zustände → Heizen", "Estados → Calefacción", "Stati → Riscaldamento", "Toestanden → Verwarmen", "Estados → Aquecimento", "Stany → Grzanie"],
+    "États → Clim": ["States → Cooling", "Zustände → Kühlen", "Estados → Frío", "Stati → Clima", "Toestanden → Koelen", "Estados → Arrefecimento", "Stany → Chłodzenie"],
+    "Vide : « heat » et « cool » sont reconnus tels quels (mode d'une entité climate).": ["Empty: “heat” and “cool” are recognised as they are (mode of a climate entity).", "Leer: „heat“ und „cool“ werden direkt erkannt (Modus einer climate-Entität).", "Vacío: «heat» y «cool» se reconocen tal cual (modo de una entidad climate).", "Vuoto: «heat» e «cool» sono riconosciuti così (modalità di un'entità climate).", "Leeg: „heat” en „cool” worden zo herkend (modus van een climate-entiteit).", "Vazio: «heat» e «cool» são reconhecidos tal como estão (modo de uma entidade climate).", "Puste: „heat” i „cool” są rozpoznawane wprost (tryb encji climate)."],
+    "Saison synchronisée sur {e}": ["Season synced with {e}", "Saison mit {e} synchronisiert", "Temporada sincronizada con {e}", "Stagione sincronizzata con {e}", "Seizoen gesynchroniseerd met {e}", "Estação sincronizada com {e}", "Sezon zsynchronizowany z {e}"],
+    "Planning et journées types": ["Schedule and day types", "Zeitplan und Tagestypen", "Programa y tipos de día", "Programma e tipi di giornata", "Planning en dagtypes", "Planeamento e tipos de dia", "Harmonogram i typy dni"],
+    "Type de planning": ["Schedule type", "Art des Zeitplans", "Tipo de programa", "Tipo di programma", "Soort planning", "Tipo de planeamento", "Rodzaj harmonogramu"],
+    "Par jours de la semaine": ["By day of the week", "Nach Wochentagen", "Por días de la semana", "Per giorni della settimana", "Per dag van de week", "Por dias da semana", "Według dni tygodnia"],
+    "Par journées types (selon une entité)": ["By day types (from an entity)", "Nach Tagestypen (nach einer Entität)", "Por tipos de día (según una entidad)", "Per tipi di giornata (da un'entità)", "Per dagtype (volgens een entiteit)", "Por tipos de dia (segundo uma entidade)", "Według typów dni (wg encji)"],
+    "Plannings séparés chauffage / clim": ["Separate heating / cooling schedules", "Getrennte Zeitpläne Heizen / Kühlen", "Programas separados calefacción / frío", "Programmi separati riscaldamento / clima", "Aparte planningen verwarmen / koelen", "Planeamentos separados aquecimento / arrefecimento", "Osobne harmonogramy grzanie / chłodzenie"],
+    "Éteindre avec une consigne de (vide = mode Arrêt)": ["Turn off with a setpoint of (empty = Off mode)", "Ausschalten mit Sollwert (leer = Aus-Modus)", "Apagar con una consigna de (vacío = modo Apagado)", "Spegnere con un setpoint di (vuoto = modalità Spento)", "Uitschakelen met een setpoint van (leeg = Uit-modus)", "Desligar com uma consigna de (vazio = modo Desligado)", "Wyłącz nastawą (puste = tryb Wyłączony)"],
+    "Installations à centrale commune (gainables…) : à l'arrêt, l'appareil garde son mode et reçoit cette consigne (ex. 0 °C).": ["Systems with a shared central unit (ducted…): when off, the device keeps its mode and gets this setpoint (e.g. 0 °C).", "Anlagen mit gemeinsamer Zentrale (Kanalgeräte…): Aus bedeutet, das Gerät behält seinen Modus und erhält diesen Sollwert (z. B. 0 °C).", "Instalaciones con central común (conductos…): al apagar, el aparato mantiene su modo y recibe esta consigna (p. ej. 0 °C).", "Impianti con centrale comune (canalizzati…): allo spegnimento l'apparecchio mantiene la modalità e riceve questo setpoint (es. 0 °C).", "Installaties met gedeelde centrale (kanaalsystemen…): bij uit houdt het toestel zijn modus en krijgt het dit setpoint (bijv. 0 °C).", "Instalações com central comum (condutas…): ao desligar, o aparelho mantém o modo e recebe esta consigna (ex. 0 °C).", "Instalacje ze wspólną centralą (kanałowe…): po wyłączeniu urządzenie zachowuje tryb i dostaje tę nastawę (np. 0 °C)."],
+    "Contexte propre à cette pièce (facultatif)": ["Context for this room only (optional)", "Eigener Kontext für diesen Raum (optional)", "Contexto propio de esta habitación (opcional)", "Contesto proprio di questa stanza (facoltativo)", "Eigen context voor deze ruimte (optioneel)", "Contexto próprio desta divisão (opcional)", "Własny kontekst tego pomieszczenia (opcjonalnie)"],
+    "Entité de la pièce (vide = celle de la maison)": ["Room entity (empty = the house one)", "Entität des Raums (leer = die des Hauses)", "Entidad de la habitación (vacío = la de la casa)", "Entità della stanza (vuoto = quella della casa)", "Entiteit van de ruimte (leeg = die van het huis)", "Entidade da divisão (vazio = a da casa)", "Encja pomieszczenia (puste = domowa)"],
+    "Créez d'abord vos journées types dans les réglages généraux.": ["First create your day types in the general settings.", "Legen Sie zuerst Ihre Tagestypen in den allgemeinen Einstellungen an.", "Cree primero sus tipos de día en los ajustes generales.", "Create prima i tipi di giornata nelle impostazioni generali.", "Maak eerst uw dagtypes in de algemene instellingen.", "Crie primeiro os tipos de dia nas definições gerais.", "Najpierw utwórz typy dni w ustawieniach ogólnych."],
+    "Touchez une journée pour la modifier (sans l'activer)": ["Tap a day type to edit it (without activating it)", "Tippen Sie auf einen Tagestyp, um ihn zu bearbeiten (ohne ihn zu aktivieren)", "Toque un tipo de día para modificarlo (sin activarlo)", "Toccate un tipo di giornata per modificarlo (senza attivarlo)", "Tik op een dagtype om het te wijzigen (zonder het te activeren)", "Toque num tipo de dia para o alterar (sem o ativar)", "Dotknij typu dnia, aby go edytować (bez aktywowania)"],
+    "aujourd'hui": ["today", "heute", "hoy", "oggi", "vandaag", "hoje", "dziś"],
+    "Copier cette journée vers": ["Copy this day type to", "Diesen Tagestyp kopieren nach", "Copiar este tipo de día a", "Copia questo tipo di giornata in", "Dit dagtype kopiëren naar", "Copiar este tipo de dia para", "Kopiuj ten typ dnia do"],
+    "Appliquer aussi les journées types à": ["Also apply the day types to", "Tagestypen auch anwenden auf", "Aplicar también los tipos de día a", "Applica i tipi di giornata anche a", "Dagtypes ook toepassen op", "Aplicar também os tipos de dia a", "Zastosuj typy dni także do"],
+    "Avant le premier créneau, la pièce est à l'arrêt : ajoutez un créneau à 00:00 pour la modifier.": ["Before the first slot the room is off: add a slot at 00:00 to change it.", "Vor dem ersten Zeitfenster ist der Raum aus: Fügen Sie ein Zeitfenster um 00:00 hinzu, um das zu ändern.", "Antes del primer tramo la habitación está apagada: añada un tramo a las 00:00 para cambiarlo.", "Prima della prima fascia la stanza è spenta: aggiungete una fascia alle 00:00 per cambiarlo.", "Vóór het eerste tijdvak staat de ruimte uit: voeg een tijdvak om 00:00 toe om dat te wijzigen.", "Antes do primeiro período a divisão está desligada: adicione um período às 00:00 para o alterar.", "Przed pierwszym przedziałem pomieszczenie jest wyłączone: dodaj przedział o 00:00, aby to zmienić."],
     "Réglages généraux": ["General settings", "Allgemeine Einstellungen", "Ajustes generales", "Impostazioni generali", "Algemene instellingen", "Definições gerais", "Ustawienia ogólne"],
     "carte": ["card", "Karte", "tarjeta", "scheda", "kaart", "cartão", "karta"],
     "Température du boost": ["Boost temperature", "Boost-Temperatur", "Temperatura del boost", "Temperatura del boost", "Boosttemperatuur", "Temperatura do boost", "Temperatura boostu"],
@@ -259,7 +292,7 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.5.0";
+  const VERSION = "1.6.0";
   const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof v === "string" ? _(v) : v && typeof v === "object" ? _T(v) : v; } });
   const DAY_S_RAW = { mon: _("Lun"), tue: _("Mar"), wed: _("Mer"), thu: _("Jeu"), fri: _("Ven"), sat: _("Sam"), sun: _("Dim") };
@@ -358,7 +391,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
 
   const barHTML = (week, day, cool, opts = {}) => {
     const segs = segments(week, day);
-    const now = day === todayKey() ? nowMin() : null;
+    const now = (opts.today !== undefined ? opts.today : day === todayKey()) ? nowMin() : null;
     return `<div class="bar${opts.big ? " big" : ""}">${segs.map((s, i) => {
       const c = s.off ? "" : modeColor(s.hvac, s.temp, cool);
       const w = ((s.to - s.from) / 1440) * 100;
@@ -511,7 +544,50 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       } catch (e) { /* libellé brut */ }
       return own;
     }
-    _week(room) { const g = this._data.global; return room.schedules[g.profile] || Object.values(room.schedules)[0] || {}; }
+    // #5 : planning par journées types et plannings séparés chauffage / clim
+    _isDT(room) { return room && room.plan === "daytypes"; }
+    _sKey() { return this._cool ? "cool" : "heat"; }
+    _sLabel(s) { return s === "cool" ? _("Clim") : _("Chauffage"); }
+    _vSeason(room) { return this._vs && this._vs.id === room.id && room.split_seasons ? this._vs.s : this._sKey(); }
+    _week(room, season) {
+      const g = this._data.global, cool = !!room.split_seasons && (season || this._sKey()) === "cool";
+      if (this._isDT(room)) return ((room.dt || {})[cool ? "cool" : "heat"]) || {};
+      const src = cool && room.schedules_cool && Object.keys(room.schedules_cool).length ? room.schedules_cool : room.schedules;
+      return src[g.profile] || Object.values(src)[0] || {};
+    }
+    _keys(room) { return this._isDT(room) ? (this._data.daytypes || []) : DAYS; }
+    _kS(room, k) { return this._isDT(room) ? esc(k) : DAY_S[k]; }
+    _kL(room, k) { return this._isDT(room) ? esc(k) : DAY_L[k]; }
+    _today(room) { return this._isDT(room) ? room.state.daytype : todayKey(); }
+    // états proposés pour une entité de contexte : options d'une liste, on / off, modes d'un climate, état actuel
+    _stateOpts(eid, extra = []) {
+      const st = eid && this._hass.states[eid];
+      let o = [];
+      if (st) {
+        const dom = eid.split(".")[0];
+        o = Array.isArray(st.attributes.options) ? st.attributes.options
+          : ["input_boolean", "binary_sensor", "switch", "light", "person", "device_tracker"].includes(dom) ? (dom === "person" || dom === "device_tracker" ? ["home", "not_home"] : ["on", "off"])
+            : dom === "climate" ? (st.attributes.hvac_modes || []) : [];
+        if (!["unavailable", "unknown"].includes(st.state)) o = [...o, st.state];
+      }
+      return [...new Set([...o, ...extra])].filter((x) => x !== "" && x != null).map((x) => ({ value: String(x), label: String(x) }));
+    }
+    // champs « états → journée type » d'un formulaire, et retour à la table état -> journée type
+    _ctxFields(ent, map, prefix) {
+      const dts = this._data.daytypes || [];
+      const mapped = Object.keys(map || {});
+      return dts.map((d, i) => ({ name: `${prefix}${i}`, selector: { select: { multiple: true, custom_value: true, mode: "dropdown", options: this._stateOpts(ent, mapped) } }, _label: _("États → « {d} »", { d }) }));
+    }
+    _ctxData(map, prefix) {
+      const out = {};
+      (this._data.daytypes || []).forEach((d, i) => { out[`${prefix}${i}`] = Object.entries(map || {}).filter(([, v]) => v === d).map(([k]) => k); });
+      return out;
+    }
+    _ctxMap(f, prefix) {
+      const m = {};
+      (this._data.daytypes || []).forEach((d, i) => (f[`${prefix}${i}`] || []).forEach((st) => { if (String(st).trim()) m[String(st).trim()] = d; }));
+      return m;
+    }
 
     // ------------------------------------------------------------------ rendu
     _render() {
@@ -545,6 +621,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       const solo = this._view.name === "home" && !!this._data && !this._error && !this._part("header") && !this._part("chart") && !this._part("add") && this._rooms().length === 1;
       this.toggleAttribute("solo", solo);
       if (this._view.name === "edit" || this._view.name === "settings") this._mountForm();
+      this._formKeep = false;
     }
     // texte de l'ajustement d'après la sonde (#2) : « Sonde 21,0° · correction +1,5° »
     _sensorTxt(s) {
@@ -566,7 +643,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       // pièce sur « Arrêt » : pas de trait ; en mode Manuel : sa consigne manuelle toute la journée
       const daySegs = (r) => r.mode === "off" ? [{ from: 0, to: 1440, off: true, temp: null }]
         : r.mode === "manual" ? [{ from: 0, to: 1440, off: false, temp: r.manual_temp ?? this._data.settings.manual_temp }]
-          : segments(this._week(r), day);
+          : segments(this._week(r), this._isDT(r) ? r.state.daytype : day);
       const lines = rooms.map((r, i) => ({ r, col: DC_PAL[i % DC_PAL.length], segs: daySegs(r), hid: st.hidden.includes(r.id) }));
       const vis = lines.filter((l) => !l.hid);
       if (st.real) this._dcLoad(rooms);
@@ -678,7 +755,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
           <button class="tgl${g.running ? " on" : ""}" data-a="running" title="${g.running ? _("Mettre en pause") : _("Activer la programmation")}"><i></i></button>
         </div>
         <div class="chips">
-          <div class="seg2"><button data-a="season" data-v="heat" class="${g.season !== "cool" ? "on heat" : ""}"><ha-icon icon="mdi:fire"></ha-icon>${_("Chauffage")}</button><button data-a="season" data-v="cool" class="${g.season === "cool" ? "on cool" : ""}"><ha-icon icon="mdi:snowflake"></ha-icon>${_("Clim")}</button></div>
+          <div class="seg2"${d.settings.season_entity ? ` title="${esc(_("Saison synchronisée sur {e}", { e: this._name(d.settings.season_entity) }))}"` : ""}><button data-a="season" data-v="heat" class="${g.season !== "cool" ? "on heat" : ""}"${d.settings.season_entity ? " disabled" : ""}><ha-icon icon="mdi:fire"></ha-icon>${_("Chauffage")}</button><button data-a="season" data-v="cool" class="${g.season === "cool" ? "on cool" : ""}"${d.settings.season_entity ? " disabled" : ""}><ha-icon icon="mdi:snowflake"></ha-icon>${_("Clim")}</button></div>
           <button class="chip${g.away ? " on warn" : ""}" data-a="away"><ha-icon icon="mdi:home-export-outline"></ha-icon>${_("Absence")}</button>
           <button class="chip${g.all_off ? " on bad" : ""}" data-a="alloff"><ha-icon icon="mdi:power"></ha-icon>${_("Tout arrêter")}</button>
         </div>
@@ -730,7 +807,8 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
         <div class="tv"><span class="cur">${fmtT(s.current)}<small>°</small></span>${!off ? `<span class="tgt"><ha-icon icon="${HVAC[s.hvac] && s.hvac !== (cool ? "cool" : "heat") ? HVAC[s.hvac].i : "mdi:arrow-right-thin"}"></ha-icon>${s.temp != null ? fmtT(s.temp) + "°" : s.hvac === "fan_only" ? _("Ventil.") : esc(HVAC[s.hvac] ? HVAC[s.hvac].s : "")}</span>` : `<span class="tgt off"><ha-icon icon="mdi:power"></ha-icon>${_("Arrêt")}</span>`}</div>
         <div class="ts ${st.c}"><ha-icon icon="${st.i}"></ha-icon><span>${esc(st.t)}</span></div>
         ${s.sensor_adjust && s.sensor_adjust.offset ? `<div class="ts mute"><ha-icon icon="mdi:thermometer-check"></ha-icon><span>${esc(this._sensorTxt(s))}</span></div>` : ""}
-        ${barHTML(this._week(room), todayKey(), cool)}
+        ${this._isDT(room) ? `<div class="ts mute dtl" title="${esc(this._sLabel(this._sKey()))} · ${esc(s.daytype || "—")}"><ha-icon icon="mdi:calendar-star"></ha-icon><span>${esc(s.daytype || "—")}</span></div>` : ""}
+        ${barHTML(this._week(room), this._today(room), cool, { today: true })}
       </button>`;
     }
 
@@ -739,7 +817,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       const room = this._room(this._view.id);
       if (!room) { this._view = { name: "home" }; return this._homeView(); }
       const s = room.state, g = this._data.global, cool = this._cool, st = this._status(room);
-      const week = this._week(room);
+      const vs = this._vSeason(room), week = this._week(room, vs), dtm = this._isDT(room), keys = this._keys(room);
       const tgt = room.mode === "manual" ? room.manual_temp : s.temp != null ? s.temp : (s.slot_temp ?? this._data.settings.comfort_temp);
       const act = s.action === "heating" ? "heating" : s.action === "cooling" ? "cooling" : "";
       const special = s.source === "override" || s.source === "boost" || s.source === "preset";
@@ -756,6 +834,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
             <small>${_("Consigne")}</small>
             <div class="pm"><button class="rbtn" data-a="tminus"${room.mode === "off" || noTemp ? " disabled" : ""}><ha-icon icon="mdi:minus"></ha-icon></button><span class="big">${noTemp ? _("Ventil.") : off && room.mode !== "manual" ? _("Arrêt") : fmtT(tgt) + "°"}</span><button class="rbtn" data-a="tplus"${room.mode === "off" || noTemp ? " disabled" : ""}><ha-icon icon="mdi:plus"></ha-icon></button></div>
             <div class="ts ${st.c}"><ha-icon icon="${st.i}"></ha-icon><span>${esc(st.t)}</span></div>
+            ${dtm ? `<div class="ts mute"><ha-icon icon="mdi:calendar-star"></ha-icon><span>${esc(this._sLabel(this._sKey()))} · ${esc(s.daytype || "—")}</span></div>` : ""}
             ${optsTxt ? `<div class="ts mute"><ha-icon icon="mdi:tune-variant"></ha-icon><span>${esc(optsTxt)}</span></div>` : ""}
           </div>
         </div>
@@ -767,10 +846,11 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
           <button class="act" data-a="next"${room.mode !== "auto" ? " disabled" : ""}><ha-icon icon="mdi:skip-next-outline"></ha-icon>${_("Créneau suivant")}</button>
           ${special && s.source !== "boost" ? `<button class="act" data-a="cancel"><ha-icon icon="mdi:backup-restore"></ha-icon>${_("Revenir au planning")}</button>` : ""}
         </div>
-        <div class="sec"><ha-icon icon="mdi:calendar-week"></ha-icon>${_("Planning · profil {p}", { p: esc(g.profile) })}<small>${_("Touchez un jour pour le modifier")}</small></div>
-        <div class="week">${DAYS.map((d, i) => `<button class="wrow${d === todayKey() ? " today" : ""}" data-a="day" data-day="${d}" style="--i:${i}"><span>${DAY_S[d]}</span>${barHTML(week, d, cool)}<ha-icon icon="mdi:chevron-right"></ha-icon></button>`).join("")}
+        <div class="sec"><ha-icon icon="${dtm ? "mdi:calendar-star" : "mdi:calendar-week"}"></ha-icon>${dtm ? _("Journées types · {s}", { s: esc(this._sLabel(vs)) }) : _("Planning · profil {p}", { p: esc(g.profile) }) + (room.split_seasons ? " · " + esc(this._sLabel(vs)) : "")}<small>${dtm ? _("Touchez une journée pour la modifier (sans l'activer)") : _("Touchez un jour pour le modifier")}</small></div>
+        ${room.split_seasons ? `<div class="seg2 vsea"><button data-a="vseason" data-v="heat" class="${vs === "heat" ? "on heat" : ""}"><ha-icon icon="mdi:fire"></ha-icon>${_("Chauffage")}</button><button data-a="vseason" data-v="cool" class="${vs === "cool" ? "on cool" : ""}"><ha-icon icon="mdi:snowflake"></ha-icon>${_("Clim")}</button></div>` : ""}
+        ${dtm && !keys.length ? `<div class="hint"><ha-icon icon="mdi:calendar-star"></ha-icon>${_("Créez d'abord vos journées types dans les réglages généraux.")}</div>` : `<div class="week${dtm ? " dtw" : ""}">${keys.map((d, i) => { const today = d === this._today(room) && (!dtm || vs === this._sKey()); return `<button class="wrow${today ? " today" : ""}" data-a="day" data-day="${esc(d)}" style="--i:${i}"><span title="${dtm ? esc(d) : ""}">${this._kS(room, d)}${dtm && today ? `<small>${_("aujourd'hui")}</small>` : ""}</span>${barHTML(week, d, cool, { today: dtm ? today : undefined })}<ha-icon icon="mdi:chevron-right"></ha-icon></button>`; }).join("")}
           <div class="hours"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
-        </div>
+        </div>`}
         ${(room.windows || []).length || room.temp_sensor ? `<div class="meta">${room.temp_sensor ? `<span><ha-icon icon="mdi:thermometer"></ha-icon>${_("Sonde : {n}", { n: esc(this._name(room.temp_sensor)) })}</span>` : ""}${room.temp_sensor && room.sensor_regulate ? `<span><ha-icon icon="mdi:thermometer-check"></ha-icon>${s.sensor_adjust ? esc(this._sensorTxt(s)) : _("Consigne ajustée d'après la sonde (inactif pour le moment)")}</span>` : ""}${(room.windows || []).length ? `<span><ha-icon icon="mdi:window-closed-variant"></ha-icon>${_(room.windows.length > 1 ? _("{n} ouvrants surveillés") : _("{n} ouvrant surveillé"), { n: room.windows.length })}</span>` : ""}</div>` : ""}`;
     }
     // choix du mode (null = celui de la saison)
@@ -795,17 +875,18 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       const room = this._room(this._view.id);
       if (!room) { this._view = { name: "home" }; return this._homeView(); }
       const e = this._edit;
-      const day = this._view.day, cool = this._cool, g = this._data.global;
+      const day = this._view.day, cool = e.season === "cool", g = this._data.global;
+      const dtm = this._isDT(room), keys = this._keys(room);
       const slots = e.week[day] || [];
       const sel = e.sel != null && slots[e.sel] ? e.sel : null;
       const s = sel != null ? slots[sel] : null;
-      const others = this._data.rooms.filter((r) => r.id !== room.id);
+      const others = this._data.rooms.filter((r) => r.id !== room.id && this._isDT(r) === dtm);
       const caps = this._caps(room);
       const sNoT = s && s.hvac === "fan_only";
       return `
-        <div class="nav"><button class="ibtn" data-a="back-room"><ha-icon icon="mdi:chevron-left"></ha-icon></button><b>${DAY_L[day]}<small>${esc(room.name)} · ${esc(g.profile)}</small></b><button class="pbtn sm${e.dirty ? "" : " ghost"}" data-a="save">${_("Enregistrer")}</button></div>
-        <div class="daynav">${DAYS.map((d) => `<button class="dn${d === day ? " on" : ""}${JSON.stringify(e.week[d]) !== JSON.stringify(e.orig[d]) ? " mod" : ""}" data-a="goday" data-day="${d}">${DAY_S[d]}</button>`).join("")}</div>
-        <div class="dbar" id="dbar">${barHTML(e.week, day, cool, { big: true, sel, label: (sg) => this._segLabel(sg, caps, cool) })}${slots.map((sl, i) => `<span class="handle${i === sel ? " on" : ""}" data-h="${i}" style="left:${(mins(sl.t) / 1440) * 100}%"><i></i><em>${sl.t}</em></span>`).join("")}</div>
+        <div class="nav"><button class="ibtn" data-a="back-room"><ha-icon icon="mdi:chevron-left"></ha-icon></button><b>${this._kL(room, day)}<small>${esc(room.name)} · ${dtm ? esc(this._sLabel(e.season)) : esc(g.profile) + (room.split_seasons ? " · " + esc(this._sLabel(e.season)) : "")}</small></b><button class="pbtn sm${e.dirty ? "" : " ghost"}" data-a="save">${_("Enregistrer")}</button></div>
+        <div class="daynav${dtm ? " dtn" : ""}">${keys.map((d) => `<button class="dn${d === day ? " on" : ""}${JSON.stringify(e.week[d]) !== JSON.stringify(e.orig[d]) ? " mod" : ""}" data-a="goday" data-day="${esc(d)}">${this._kS(room, d)}</button>`).join("")}</div>
+        <div class="dbar" id="dbar">${barHTML(e.week, day, cool, { big: true, sel, label: (sg) => this._segLabel(sg, caps, cool), today: dtm ? day === this._today(room) && e.season === this._sKey() : undefined })}${slots.map((sl, i) => `<span class="handle${i === sel ? " on" : ""}" data-h="${i}" style="left:${(mins(sl.t) / 1440) * 100}%"><i></i><em>${sl.t}</em></span>`).join("")}</div>
         <div class="hours big"><span>0h</span><span>3h</span><span>6h</span><span>9h</span><span>12h</span><span>15h</span><span>18h</span><span>21h</span><span>24h</span></div>
         ${s ? `<div class="slot">
           <div class="snav"><button class="rbtn sm" data-a="sprev"${sel > 0 ? "" : " disabled"} title="${_("Créneau précédent (←)")}"><ha-icon icon="mdi:chevron-left"></ha-icon></button><span>${_("Créneau {i} / {n}", { i: sel + 1, n: slots.length })}<small>${esc(this._segLabel({ off: !!s.off, hvac: s.hvac, temp: s.temp, o: s.off ? null : s }, caps, cool))}</small></span><button class="rbtn sm" data-a="snext"${sel < slots.length - 1 ? "" : " disabled"} title="${_("Créneau suivant (→)")}"><ha-icon icon="mdi:chevron-right"></ha-icon></button></div>
@@ -816,9 +897,9 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
           <div class="sa"><button class="act${s.off ? " on" : ""}" data-a="soff"><ha-icon icon="mdi:power"></ha-icon>${s.off ? _("Rallumer") : _("Arrêt")}</button><button class="act danger" data-a="sdel"><ha-icon icon="mdi:delete-outline"></ha-icon>${_("Supprimer")}</button></div>
         </div>` : `<div class="hint"><ha-icon icon="mdi:gesture-tap"></ha-icon>${_("Touchez une plage de la frise pour la régler, ou faites glisser les poignées pour changer les horaires.")}${slots.length ? `<button class="pchip" data-a="sfirst">${_("Parcourir les créneaux")}</button>` : ""}</div>`}
         <button class="add" data-a="sadd"><ha-icon icon="mdi:plus"></ha-icon>${_("Ajouter un créneau")}</button>
-        <div class="sec"><ha-icon icon="mdi:content-copy"></ha-icon>${_("Copier ce jour vers")}</div>
-        <div class="copy">${DAYS.filter((d) => d !== day).map((d) => `<button class="pchip" data-a="copyday" data-day="${d}">${DAY_S[d]}</button>`).join("")}<button class="pchip" data-a="copyset" data-v="week">${_("Lun → Ven")}</button><button class="pchip" data-a="copyset" data-v="weekend">${_("Week-end")}</button><button class="pchip" data-a="copyset" data-v="all">${_("Tous")}</button></div>
-        ${others.length ? `<div class="sec"><ha-icon icon="mdi:home-group"></ha-icon>${_("Appliquer aussi la semaine à")}</div><div class="copy">${others.map((r) => `<button class="pchip${e.also.includes(r.id) ? " on" : ""}" data-a="also" data-id="${r.id}">${esc(r.name)}</button>`).join("")}</div>` : ""}`;
+        ${keys.length > 1 ? `<div class="sec"><ha-icon icon="mdi:content-copy"></ha-icon>${dtm ? _("Copier cette journée vers") : _("Copier ce jour vers")}</div>
+        <div class="copy">${keys.filter((d) => d !== day).map((d) => `<button class="pchip" data-a="copyday" data-day="${esc(d)}">${this._kS(room, d)}</button>`).join("")}${dtm ? "" : `<button class="pchip" data-a="copyset" data-v="week">${_("Lun → Ven")}</button><button class="pchip" data-a="copyset" data-v="weekend">${_("Week-end")}</button>`}<button class="pchip" data-a="copyset" data-v="all">${_("Tous")}</button></div>` : ""}
+        ${others.length ? `<div class="sec"><ha-icon icon="mdi:home-group"></ha-icon>${dtm ? _("Appliquer aussi les journées types à") : _("Appliquer aussi la semaine à")}</div><div class="copy">${others.map((r) => `<button class="pchip${e.also.includes(r.id) ? " on" : ""}" data-a="also" data-id="${r.id}">${esc(r.name)}</button>`).join("")}</div>` : ""}`;
     }
     _bindDay() {
       const bar = this.shadowRoot.getElementById("dbar");
@@ -861,6 +942,15 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
     _settingsView() {
       return `
         <div class="nav"><button class="ibtn" data-a="home"><ha-icon icon="mdi:chevron-left"></ha-icon></button><b>${_("Réglages généraux")}</b><span></span></div>
+        <div class="sec"><ha-icon icon="mdi:calendar-star"></ha-icon>${_("Journées types")}</div>
+        <div class="dtintro">${_("Créez des journées types (Travail, Repos…) puis associez-les aux états d'une entité : chaque pièce en « Planning par journées types » applique celle du jour.")}</div>
+        <div class="profiles">
+          <ha-icon icon="mdi:calendar-star"></ha-icon>
+          ${(this._data.daytypes || []).map((p) => `<button class="pchip${p === this._dtsel ? " on" : ""}" data-a="dtsel" data-v="${esc(p)}">${esc(p)}</button>`).join("")}
+          ${this._dtedit ? `<span class="pin"><input id="dtname" placeholder="${this._dtedit.op === "rename" ? esc(this._dtedit.name) : _("Nouvelle journée type")}" value="${this._dtedit.op === "rename" ? esc(this._dtedit.name) : ""}" maxlength="30"><button class="mini" data-a="dtok"><ha-icon icon="mdi:check"></ha-icon></button><button class="mini" data-a="dtcancel"><ha-icon icon="mdi:close"></ha-icon></button></span>`
+          : `<button class="pchip add" data-a="dtadd" title="${_("Nouvelle journée type (copie de la journée choisie)")}"><ha-icon icon="mdi:plus"></ha-icon></button>`}
+        </div>
+        ${this._dtsel && !this._dtedit ? `<div class="pmenu"><span>${_("Journée type « {p} »", { p: esc(this._dtsel) })}</span><button class="mini txt" data-a="dtrename">${_("Renommer")}</button><button class="mini txt danger" data-a="dtdelete">${_("Supprimer")}</button><button class="mini" data-a="dtsel" data-v="${esc(this._dtsel)}"><ha-icon icon="mdi:close"></ha-icon></button></div>` : ""}
         <div class="form" id="form"></div>
         <div class="fbtns"><button class="pbtn" data-a="ssave">${_("Enregistrer")}</button>${this._data.has_climate_scheduler ? `<button class="act" data-a="import"><ha-icon icon="mdi:import"></ha-icon>${_("Importer depuis Climate Scheduler")}</button>` : ""}</div>
         <div class="about">Climat HOLM ${esc(this._data.version)} · ${_("carte")} ${VERSION}</div>`;
@@ -895,8 +985,27 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
             ] },
           ] },
         ];
-        f.data = { ...s };
+        // #5 : entité de contexte (journées types) et saison suivant une entité
+        const keep = this._formKeep && this._form ? this._form : null;
+        const gEnt = keep ? keep.context_entity : s.context_entity, sEnt = keep ? keep.season_entity : s.season_entity;
+        const dts = this._data.daytypes || [];
+        const gctx = this._ctxFields(gEnt, s.context_map, "gctx_");
+        const smap = s.season_map || {};
+        if (dts.length) f.schema.push({ type: "expandable", name: "", title: _("Journées types"), icon: "mdi:calendar-star", expanded: true, schema: [
+          { name: "context_entity", selector: { entity: {} } },
+          ...(gEnt ? gctx : []),
+          ...(gEnt ? [{ name: "context_default", selector: { select: { mode: "dropdown", options: dts.map((d) => ({ value: d, label: d })) } } }] : []),
+        ] });
+        f.schema.push({ type: "expandable", name: "", title: _("Saison suivant une entité"), icon: "mdi:sun-snowflake-variant", schema: [
+          { name: "season_entity", selector: { entity: {} } },
+          ...(sEnt ? ["season_heat", "season_cool"].map((n) => ({ name: n, selector: { select: { multiple: true, custom_value: true, mode: "dropdown", options: this._stateOpts(sEnt, Object.keys(smap)) } } })) : []),
+        ] });
+        f.data = keep || { ...s, context_entity: s.context_entity || "", season_entity: s.season_entity || "", context_default: s.context_default || "", ...this._ctxData(s.context_map, "gctx_"),
+          season_heat: Object.keys(smap).filter((k) => smap[k] === "heat"), season_cool: Object.keys(smap).filter((k) => smap[k] === "cool") };
+        this._ctxLabels = Object.fromEntries(gctx.map((x) => [x.name, x._label]));
         const L = { boost_temp: _("Température du boost"), boost_minutes: _("Durée du boost"), away_temp: _("Température en absence"), manual_temp: _("Mode manuel (par défaut)"), window_delay: _("Délai avant arrêt si fenêtre ouverte"), cool_away_off: _("Arrêter la clim pendant une absence") };
+        Object.assign(L, this._ctxLabels, { context_entity: _("Entité qui donne la journée type"), context_default: _("Journée type si l'entité est indisponible"), season_entity: _("Entité qui donne la saison (ex. la centrale)"), season_heat: _("États → Chauffage"), season_cool: _("États → Clim") });
+        f.computeHelper = (x) => (x.name === "season_entity" ? _("Vide : « heat » et « cool » sont reconnus tels quels (mode d'une entité climate).") : undefined);
         Object.assign(L, { comfort_temp: _("Préréglage Confort (chauffage)"), eco_temp: _("Préréglage Éco (chauffage)"), frost_temp: _("Préréglage Hors-gel"), cool_comfort_temp: _("Préréglage Confort (clim)"), cool_eco_temp: _("Préréglage Éco (clim)") });
         f.computeLabel = (x) => L[x.name] || x.name;
       } else {
@@ -912,13 +1021,37 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
           { name: "windows", selector: { entity: { multiple: true, filter: { domain: "binary_sensor" } } } },
           ...(optF.length ? [{ type: "expandable", name: "", flatten: true, title: _("Réglages par défaut des appareils"), icon: "mdi:tune-variant", expanded: true, schema: optF }] : []),
         ];
-        f.data = room ? { name: room.name, icon: room.icon, climates: room.climates, temp_sensor: room.temp_sensor || "", sensor_regulate: !!room.sensor_regulate, windows: room.windows || [], ...Object.fromEntries(OPTS.map((o) => ["opt_" + o.k, (room.opts || {})[o.k] || ""])) } : { name: "", icon: "mdi:radiator", climates: [], windows: [] };
-        const L = { name: _("Nom de la pièce"), icon: _("Icône"), climates: _("Appareils (radiateurs, clims…)"), temp_sensor: _("Sonde de température (facultatif)"), sensor_regulate: _("Ajuster la consigne des appareils d'après la sonde"), windows: _("Fenêtres / portes : arrêt si ouvert (facultatif)"), ...Object.fromEntries(OPTS.map((o) => ["opt_" + o.k, o.l])) };
+        // #5 : type de planning, plannings chauffage / clim séparés, arrêt par consigne, contexte propre à la pièce
+        const keepR = this._formKeep && this._form ? this._form : null;
+        const dts = this._data.daytypes || [];
+        const rEnt = keepR ? keepR.context_entity : room && room.context_entity;
+        const rctx = this._ctxFields(rEnt, room && room.context_map, "rctx_");
+        f.schema.push({ type: "expandable", name: "", flatten: true, title: _("Planning et journées types"), icon: "mdi:calendar-star", expanded: true, schema: [
+          { name: "plan", selector: { select: { mode: "dropdown", options: [{ value: "week", label: _("Par jours de la semaine") }, { value: "daytypes", label: _("Par journées types (selon une entité)") }] } } },
+          { name: "split_seasons", selector: { boolean: {} } },
+          { name: "off_temp", selector: { number: { min: 0, max: 30, step: 0.5, mode: "box", unit_of_measurement: "°C" } } },
+          ...(dts.length ? [{ type: "expandable", name: "", flatten: true, title: _("Contexte propre à cette pièce (facultatif)"), icon: "mdi:home-switch-outline", schema: [
+            { name: "context_entity", selector: { entity: {} } },
+            ...(rEnt ? rctx : []),
+            ...(rEnt ? [{ name: "context_default", selector: { select: { mode: "dropdown", options: dts.map((d) => ({ value: d, label: d })) } } }] : []),
+          ] }] : []),
+        ] });
+        f.data = keepR || (room ? { name: room.name, icon: room.icon, climates: room.climates, temp_sensor: room.temp_sensor || "", sensor_regulate: !!room.sensor_regulate, windows: room.windows || [], ...Object.fromEntries(OPTS.map((o) => ["opt_" + o.k, (room.opts || {})[o.k] || ""])),
+          plan: room.plan || "week", split_seasons: !!room.split_seasons, off_temp: room.off_temp ?? "", context_entity: room.context_entity || "", context_default: room.context_default || "", ...this._ctxData(room.context_map, "rctx_") }
+          : { name: "", icon: "mdi:radiator", climates: [], windows: [], plan: "week", split_seasons: false });
+        const L = { plan: _("Type de planning"), split_seasons: _("Plannings séparés chauffage / clim"), off_temp: _("Éteindre avec une consigne de (vide = mode Arrêt)"),
+          context_entity: _("Entité de la pièce (vide = celle de la maison)"), context_default: _("Journée type si l'entité est indisponible"), ...Object.fromEntries(rctx.map((x) => [x.name, x._label])),
+          name: _("Nom de la pièce"), icon: _("Icône"), climates: _("Appareils (radiateurs, clims…)"), temp_sensor: _("Sonde de température (facultatif)"), sensor_regulate: _("Ajuster la consigne des appareils d'après la sonde"), windows: _("Fenêtres / portes : arrêt si ouvert (facultatif)"), ...Object.fromEntries(OPTS.map((o) => ["opt_" + o.k, o.l])) };
         f.computeLabel = (x) => L[x.name] || x.name;
-        f.computeHelper = (x) => (x.name === "sensor_regulate" ? _("Corrige l'écart entre la sonde et le thermomètre de l'appareil (clim, radiateur) : consigne envoyée = consigne + (température de l'appareil − température de la sonde), au plus ±3°, revue au plus toutes les 10 minutes. Pas en mode Manuel ; sans sonde disponible, consigne normale.") : undefined);
+        f.computeHelper = (x) => x.name === "off_temp" ? _("Installations à centrale commune (gainables…) : à l'arrêt, l'appareil garde son mode et reçoit cette consigne (ex. 0 °C).") : (x.name === "sensor_regulate" ? _("Corrige l'écart entre la sonde et le thermomètre de l'appareil (clim, radiateur) : consigne envoyée = consigne + (température de l'appareil − température de la sonde), au plus ±3°, revue au plus toutes les 10 minutes. Pas en mode Manuel ; sans sonde disponible, consigne normale.") : undefined);
       }
       this._form = { ...f.data };
-      f.addEventListener("value-changed", (ev) => { this._form = ev.detail.value; f.data = ev.detail.value; });
+      f.addEventListener("value-changed", (ev) => {
+        const prev = this._form || {}, v = ev.detail.value;
+        this._form = v; f.data = v;
+        // l'entité de contexte ou de saison change : on redessine le formulaire avec ses états (#5)
+        if ((v.context_entity || "") !== (prev.context_entity || "") || (v.season_entity || "") !== (prev.season_entity || "")) { this._formKeep = true; this._render(); }
+      });
       host.appendChild(f);
     }
 
@@ -927,7 +1060,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       const b = e.target.closest("[data-a]");
       if (!b || b.disabled) {
         const seg = e.target.closest(".dbar .seg");
-        if (seg && this._view.name === "day") { const i = Number(seg.dataset.idx); if (i >= 0) { this._edit.sel = i; haptic(); this._render(); } else this._toast(_("Cette plage vient de la veille : ajoutez un créneau à 00:00 pour la modifier.")); }
+        if (seg && this._view.name === "day") { const i = Number(seg.dataset.idx); if (i >= 0) { this._edit.sel = i; haptic(); this._render(); } else this._toast(this._isDT(this._room(this._view.id)) ? _("Avant le premier créneau, la pièce est à l'arrêt : ajoutez un créneau à 00:00 pour la modifier.") : _("Cette plage vient de la veille : ajoutez un créneau à 00:00 pour la modifier.")); }
         return;
       }
       const a = b.dataset.a, d = this._data, g = d && d.global;
@@ -935,7 +1068,7 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       haptic();
       switch (a) {
         case "home": this._view = { name: "home" }; this._confirmDel = false; return this._render();
-        case "settings": this._view = { name: "settings" }; return this._render();
+        case "settings": this._view = { name: "settings" }; this._dtsel = null; this._dtedit = null; this._formKeep = false; return this._render();
         case "dc-open": { const st = this._dcState(); st.open = !st.open; lsSet("holm-climat-dc-open", st.open); return this._render(); }
         case "dc-room": { const st = this._dcState(), id = b.dataset.id; st.hidden = st.hidden.includes(id) ? st.hidden.filter((x) => x !== id) : [...st.hidden, id]; lsSet("holm-climat-dc-hidden", st.hidden); return this._render(); }
         case "dc-all": { const st = this._dcState(); st.hidden = []; lsSet("holm-climat-dc-hidden", []); return this._render(); }
@@ -985,10 +1118,12 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
         }
         case "next": return this._ws({ type: "climat_holm/action", room_id: room.id, action: "next_slot" }, _("Créneau suivant appliqué"));
         case "cancel": return this._ws({ type: "climat_holm/action", room_id: room.id, action: "cancel" }, _("Retour au planning"));
+        case "vseason": this._vs = { id: room.id, s: b.dataset.v }; return this._render();
         case "day": {
-          const week = clone(this._week(room));
-          DAYS.forEach((x) => (week[x] = week[x] || []));
-          this._edit = { week, orig: clone(week), sel: null, dirty: false, also: [] };
+          const season = this._vSeason(room);
+          const week = clone(this._week(room, season));
+          this._keys(room).forEach((x) => (week[x] = week[x] || []));
+          this._edit = { week, orig: clone(week), sel: null, dirty: false, also: [], season };
           this._view = { name: "day", id: room.id, day: b.dataset.day };
           return this._render();
         }
@@ -1004,15 +1139,18 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
         case "sadd": return this._slotAdd();
         case "copyday": case "copyset": {
           const src = clone(this._edit.week[this._view.day]);
-          const targets = a === "copyday" ? [b.dataset.day] : b.dataset.v === "week" ? DAYS.slice(0, 5) : b.dataset.v === "weekend" ? ["sat", "sun"] : DAYS;
+          const keys = this._keys(room);
+          const targets = a === "copyday" ? [b.dataset.day] : b.dataset.v === "week" ? DAYS.slice(0, 5) : b.dataset.v === "weekend" ? ["sat", "sun"] : keys;
           targets.filter((x) => x !== this._view.day).forEach((x) => (this._edit.week[x] = clone(src)));
           this._edit.dirty = true;
-          this._toast(_("Copié vers {d}", { d: targets.filter((x) => x !== this._view.day).map((x) => DAY_S[x]).join(", ") }));
+          this._toast(_("Copié vers {d}", { d: targets.filter((x) => x !== this._view.day).map((x) => this._isDT(room) ? x : DAY_S[x]).join(", ") }));
           return this._render();
         }
         case "also": { const id = b.dataset.id, al = this._edit.also; al.includes(id) ? al.splice(al.indexOf(id), 1) : al.push(id); this._edit.dirty = true; return this._render(); }
         case "save": {
-          await this._ws({ type: "climat_holm/schedule", room_id: room.id, days: this._edit.week, apply_to: this._edit.also }, this._edit.also.length ? _(this._edit.also.length > 1 ? _("Planning enregistré (+ {n} pièces)") : _("Planning enregistré (+ {n} pièce)"), { n: this._edit.also.length }) : _("Planning enregistré"));
+          const sMsg = this._isDT(room) ? { type: "climat_holm/daytype_schedule", room_id: room.id, season: this._edit.season, days: this._edit.week, apply_to: this._edit.also }
+            : { type: "climat_holm/schedule", room_id: room.id, days: this._edit.week, apply_to: this._edit.also, ...(room.split_seasons ? { season: this._edit.season } : {}) };
+          await this._ws(sMsg, this._edit.also.length ? _(this._edit.also.length > 1 ? _("Planning enregistré (+ {n} pièces)") : _("Planning enregistré (+ {n} pièce)"), { n: this._edit.also.length }) : _("Planning enregistré"));
           this._edit.orig = clone(this._edit.week); this._edit.dirty = false; this._leaveOk = false;
           return this._render();
         }
@@ -1020,7 +1158,9 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
         case "rsave": {
           const f = this._form || {};
           if (!f.name || !(f.climates || []).length) return this._toast(_("Indiquez un nom et au moins un appareil"), true);
-          const payload = { name: f.name, icon: f.icon || "mdi:radiator", climates: f.climates, temp_sensor: f.temp_sensor || null, sensor_regulate: !!(f.temp_sensor && f.sensor_regulate), windows: f.windows || [], opts: Object.fromEntries(OPTS.map((o) => [o.k, f["opt_" + o.k] || null]).filter(([, v]) => v)) };
+          const payload = { name: f.name, icon: f.icon || "mdi:radiator", climates: f.climates, temp_sensor: f.temp_sensor || null, sensor_regulate: !!(f.temp_sensor && f.sensor_regulate), windows: f.windows || [], opts: Object.fromEntries(OPTS.map((o) => [o.k, f["opt_" + o.k] || null]).filter(([, v]) => v)),
+            plan: f.plan === "daytypes" ? "daytypes" : "week", split_seasons: !!f.split_seasons, off_temp: f.off_temp === "" || f.off_temp == null ? null : Number(f.off_temp),
+            context_entity: f.context_entity || null, context_map: f.context_entity ? this._ctxMap(f, "rctx_") : {}, context_default: f.context_entity ? (f.context_default || null) : null };
           if (this._view.id) payload.id = this._view.id;
           const r = await this._ws({ type: "climat_holm/room/save", room: payload }, this._view.id ? _("Pièce enregistrée") : _("Pièce créée"));
           this._resub();
@@ -1033,7 +1173,29 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
           await this._ws({ type: "climat_holm/room/delete", room_id: room.id }, _("Pièce supprimée"));
           this._view = { name: "home" };
           return this._render();
-        case "ssave": return this._ws({ type: "climat_holm/settings", settings: this._form || {} }, _("Réglages enregistrés"));
+        case "ssave": {
+          const f = { ...(this._form || {}) };
+          const st = { ...f, context_entity: f.context_entity || null, context_default: f.context_default || null, context_map: this._ctxMap(f, "gctx_"), season_entity: f.season_entity || null, season_map: {} };
+          (f.season_heat || []).forEach((x) => (st.season_map[String(x).trim()] = "heat"));
+          (f.season_cool || []).forEach((x) => (st.season_map[String(x).trim()] = "cool"));
+          Object.keys(st).filter((k) => /^gctx_|^season_(heat|cool)$/.test(k)).forEach((k) => delete st[k]);
+          this._formKeep = false;
+          return this._ws({ type: "climat_holm/settings", settings: st }, _("Réglages enregistrés"));
+        }
+        case "dtsel": this._dtsel = this._dtsel === b.dataset.v ? null : b.dataset.v; this._dtedit = null; return this._render();
+        case "dtadd": this._dtedit = { op: "add" }; this._render(); return this.shadowRoot.getElementById("dtname").focus();
+        case "dtrename": this._dtedit = { op: "rename", name: this._dtsel }; this._render(); return this.shadowRoot.getElementById("dtname").focus();
+        case "dtcancel": this._dtedit = null; return this._render();
+        case "dtdelete": { const n = this._dtsel; this._dtsel = null; return this._ws({ type: "climat_holm/daytype", op: "delete", name: n }, _("Journée type supprimée")); }
+        case "dtok": {
+          const v = (this.shadowRoot.getElementById("dtname").value || "").trim();
+          if (!v) return;
+          const pe = this._dtedit; this._dtedit = null;
+          const msg = pe.op === "add" ? { type: "climat_holm/daytype", op: "add", name: v, ...(this._dtsel ? { source: this._dtsel } : {}) } : { type: "climat_holm/daytype", op: "rename", name: pe.name, new_name: v };
+          if (pe.op === "rename") this._dtsel = v;
+          this._formKeep = false;
+          return this._ws(msg, pe.op === "add" ? _("Journée type créée") : _("Journée type renommée"));
+        }
       }
     }
     _resub() { setTimeout(() => { if (this._unsub) { this._unsub(); this._unsub = null; } this._subscribe(); this._load(); }, 1500); }
@@ -1274,6 +1436,14 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
       .sec { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--tx2); }
       .sec ha-icon { --mdc-icon-size: 16px; color: rgb(var(--acc)); } .sec small { margin-left: auto; font-size: 10.5px; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: .8; }
       .week { display: flex; flex-direction: column; gap: 4px; }
+      .dtw .wrow { grid-template-columns: 118px 1fr 18px; }
+      .dtw .wrow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.15; min-width: 0; }
+      .dtw .hours { padding-left: 134px; }
+      @container (max-width: 420px) { .dtw .wrow { grid-template-columns: 92px 1fr 18px; } .dtw .hours { padding-left: 108px; } }
+      .dtw .wrow span small { font-size: 10px; font-weight: 700; color: rgb(var(--acc)); text-transform: none; }
+      .daynav.dtn { flex-wrap: wrap; } .daynav.dtn .dn { flex: 1 1 auto; padding: 7px 10px; white-space: nowrap; }
+      .seg2.vsea { align-self: flex-start; margin: -2px 0 2px; }
+      .dtintro { font-size: 12.5px; color: var(--tx2); line-height: 1.4; margin: -4px 0 2px; }
       .wrow { display: grid; grid-template-columns: 36px 1fr 18px; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; border-radius: 12px; transition: background .2s; }
       .wrow:hover { background: rgba(var(--ink), .05); }
       .anim .wrow { animation: tin .4s cubic-bezier(.3,1.3,.5,1) backwards; animation-delay: calc(var(--i) * 35ms); }

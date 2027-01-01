@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.0
+- **Journées types pilotées par une entité** ([#5](https://github.com/kaaribou/climat-holm/issues/5)) : en plus du planning par jours de la semaine, une pièce peut suivre un **planning par journées types** (Travail, Veille de repos, Repos…), créées et nommées dans les réglages généraux. La journée du jour est choisie par une **entité de Home Assistant** (ex. `sensor.profil_journee`) : table « état → journée type » et journée par défaut si l'entité est indisponible. Changement pris en compte tout de suite. Une journée type ne dépend pas de la veille : avant son premier créneau, la pièce est à l'arrêt (sauf créneau à 00:00).
+- **Contexte propre à une pièce** : une pièce peut remplacer l'entité de la maison par la sienne, avec sa propre table (mode Invité pour la chambre d'amis, présence pour le garage…).
+- **Plannings séparés chauffage / clim** (option de pièce) : deux jeux de plannings conservés, celui de la saison s'applique ; au départ, les plannings clim sont une copie du chauffage. Valable pour les deux types de planning.
+- **Saison suivant une entité** : la saison peut être synchronisée sur une entité externe (ex. le mode d'une centrale commune), avec une table d'états (`heat` / `cool` reconnus tels quels). Le sélecteur de saison de la carte est alors grisé.
+- **Arrêt par consigne** (option de pièce `off_temp`) : à l'arrêt, l'appareil garde son mode et reçoit cette consigne (ex. 0 °C), pour les installations à centrale commune.
+- Carte : journée type du jour sur chaque tuile et dans la pièce, liste des journées types avec « aujourd'hui », choix de la saison affichée (chauffage / clim) pour consulter et modifier sans activer, éditeur de journée avec copie vers les autres journées types et d'autres pièces. Gestion des journées types (créer, renommer, supprimer) dans les réglages généraux.
+- Thermostat de pièce `climate.holm_<pièce>` : nouveaux attributs `season` et `daytype`.
+- Nouvelles commandes WebSocket `climat_holm/daytype` et `climat_holm/daytype_schedule` ; `climat_holm/schedule` accepte `season`.
+- Tests automatiques des journées types, des plannings par saison, de la saison synchronisée et de l'arrêt par consigne. Traductions dans les 8 langues. Sans ces réglages, rien ne change. Redémarrage de Home Assistant nécessaire.
+
 ## 1.5.0
 - **Découper la carte** ([#4](https://github.com/kaaribou/climat-holm/issues/4)) : nouvelle option de carte `show` (« Parties affichées » : `header`, `rooms`, `chart`, `add`), combinable avec `rooms` pour faire une carte d'en-tête et une carte par pièce. Par défaut tout est affiché, comme avant.
 - Une carte qui n'affiche qu'une pièce : la tuile devient la carte, demi-largeur par défaut dans les vues en sections.

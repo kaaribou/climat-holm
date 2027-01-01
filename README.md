@@ -35,7 +35,18 @@ Climat HOLM est une intégration **Home Assistant** qui pilote vos radiateurs, p
 | ![Saison clim](docs/images/clim.png) | ![Options d'un créneau](docs/images/options.png) |
 
 
-### 🆕 Nouveautés de la 1.5.0
+### 🆕 Nouveautés de la 1.6.0
+
+- 🗓️ **Journées types pilotées par Home Assistant** ([#5](https://github.com/kaaribou/climat-holm/issues/5), idée de kurtenweb) : Travail, Veille de repos, Repos… Une entité de Home Assistant choisit la journée du jour, pour toute la maison ou pièce par pièce (mode Invité, présence…). Voir [Journées types](#journées-types).
+- ❄️ **Plannings séparés chauffage / clim** et **saison qui suit une entité** (une centrale commune…). Voir [Chauffage et clim](#chauffage-et-clim--plannings-séparés).
+- 🔌 **Arrêt par consigne** pour les installations à centrale commune : une pièce s'éteint avec 0 °C au lieu du mode Arrêt. Voir [Arrêt par consigne](#arrêt-par-consigne-centrale-commune).
+- Redémarrez Home Assistant après la mise à jour.
+
+| Journées types d'une pièce | Une journée type |
+|---|---|
+| ![Journées types](docs/images/journees-types.png) | ![Une journée type](docs/images/journee-type.png) |
+
+### Nouveautés de la 1.5.0
 
 - 🧩 **Découper la carte** ([#4](https://github.com/kaaribou/climat-holm/issues/4), idée de plveronese-stack) : une carte pour l'en-tête (mode, absence, tout arrêter, profils) et une carte par pièce, à placer où vous voulez dans vos tableaux de bord, à côté d'un volet ou d'un radiateur. Nouvelle option **Parties affichées** (`show`) ; avec une seule pièce, la tuile devient la carte. Sans réglage, la carte reste exactement comme avant. Voir [Découper la carte](#découper-la-carte).
 
@@ -188,6 +199,67 @@ La carte affiche toujours la consigne voulue (21 °C dans l'exemple) ; la correc
 
 Chaque plage affiche son mode, sa consigne et ses options (ex. « Ventil. · Vitesse 1 · Balayage »). Sur les frises, la couleur suit la température (bleu → ambre → rouge en chauffage) et le mode : bleu pour la clim, cyan pour la déshumidification, vert pour la ventilation, hachures pour l'arrêt.
 
+### Journées types
+
+Au lieu d'un planning par jour de la semaine, une pièce peut suivre des **journées types** que Home Assistant choisit pour vous : Travail, Veille de repos, Repos, Veille de travail… Un vendredi n'est plus forcément une veille de week-end : un dimanche suivi d'un lundi férié prend automatiquement la journée **Repos**. Climat HOLM applique les consignes ; Home Assistant garde toute la logique des calendriers, congés et jours fériés.
+
+**1. Créer les journées types** : ⚙️ **Réglages généraux** → section **Journées types** → **+**. Touchez une journée pour la **renommer** ou la **supprimer** ; une nouvelle journée est une copie de celle qui est sélectionnée.
+
+**2. Dire laquelle s'applique** : dans la même page, partie **Journées types** du formulaire :
+
+| Réglage | Rôle |
+|---|---|
+| **Entité qui donne la journée type** | Une entité dont l'état désigne la journée, ex. `sensor.profil_journee`, un `input_select`… |
+| **États → « Travail »**, **États → « Repos »**… | Pour chaque journée type, les états de l'entité qui la choisissent (liste proposée d'après l'entité, ou saisie libre). Un état égal au nom d'une journée type la choisit aussi. |
+| **Journée type si l'entité est indisponible** | Journée appliquée si l'entité est indisponible ou dans un état non prévu. |
+
+**3. Passer la pièce en journées types** : réglages de la pièce → **Planning et journées types** → **Type de planning** : *Par journées types (selon une entité)*.
+
+![Journées types d'une pièce](docs/images/journees-types.png)
+
+| Élément | Ce qu'il indique |
+|---|---|
+| **Chauffage · Veille de repos** (sous la consigne, et sur la tuile) | La saison et la journée type appliquées aujourd'hui. |
+| **Journées types · Chauffage** | La liste des journées types de la pièce, avec leur frise de 0 h à 24 h. |
+| **aujourd'hui** (ligne surlignée) | La journée type du jour ; le trait blanc marque l'heure actuelle. |
+| **Chauffage / Clim** (au-dessus de la liste) | Avec des plannings séparés : la saison dont on consulte les journées, sans changer la saison active. |
+
+Touchez une journée pour l'ouvrir dans l'éditeur, même si ce n'est pas celle du jour :
+
+![Éditeur d'une journée type](docs/images/journee-type.png)
+
+- les onglets en haut passent d'une journée type à l'autre ;
+- la frise, les poignées et le panneau du créneau fonctionnent comme pour un jour de la semaine ;
+- **avant le premier créneau, la pièce est à l'arrêt** : une journée type ne dépend pas de la veille. Pour chauffer dès minuit, ajoutez un créneau à 00:00 ;
+- **Copier cette journée vers** les autres journées types, **Appliquer aussi les journées types à** d'autres pièces en journées types.
+
+Sur la vue d'ensemble, chaque tuile montre sa journée type :
+
+![Tuiles avec la journée type](docs/images/journees-tuiles.png)
+
+**Une entité différente pour une pièce** : réglages de la pièce → **Contexte propre à cette pièce** : son entité (vide = celle de la maison), sa table et sa journée par défaut. Par exemple la chambre d'amis suit `input_boolean.mode_invite` (*on* → « Invité », *off* → « Arrêt »), le garage suit votre présence, pendant que le reste de la maison suit `sensor.profil_journee`.
+
+Exemple : la chambre parentale de l'issue #5.
+
+| Journée type | Créneaux |
+|---|---|
+| Travail | 06:00 → 19 °C · 18:00 → 21 °C · 20:00 → Arrêt |
+| Veille de repos | 06:00 → 19 °C · 18:00 → 21 °C · 21:00 → Arrêt |
+| Repos | 08:00 → 21 °C · 21:00 → Arrêt |
+| Veille de travail | 08:00 → 21 °C · 20:00 → Arrêt |
+
+Les profils (Normal, Vacances…) ne concernent que les pièces en planning par jours de la semaine ; les dérogations, le boost, les préréglages, l'absence et les fenêtres s'appliquent à toutes les pièces, comme avant.
+
+### Chauffage et clim : plannings séparés
+
+Réglages de la pièce → **Plannings séparés chauffage / clim** : la pièce garde deux jeux de plannings (par jours de la semaine ou par journées types), et celui de la saison active s'applique. Au moment où on coche l'option, les plannings clim sont une copie du chauffage. Dans la pièce, le choix **Chauffage / Clim** au-dessus du planning permet de consulter et modifier l'autre saison sans l'activer.
+
+**Saison suivant une entité** : ⚙️ **Réglages généraux** → **Saison suivant une entité**. Choisissez l'entité (ex. le mode de votre centrale) et les états qui veulent dire **Chauffage** ou **Clim** ; vide, les états `heat` et `cool` d'une entité `climate` sont reconnus tels quels. La saison de toutes les pièces bascule avec elle, et le sélecteur Chauffage / Clim de la carte est grisé (sa bulle indique l'entité suivie).
+
+### Arrêt par consigne (centrale commune)
+
+Sur certaines installations gainables (Aldes T.One…), la centrale décide du mode pour toute la maison et une pièce s'éteint avec une consigne de 0 °C. Réglages de la pièce → **Éteindre avec une consigne de** : à l'arrêt (créneau « Arrêt », fenêtre ouverte, Tout arrêter…), Climat HOLM laisse l'appareil dans son mode et lui envoie cette consigne au lieu du mode Arrêt. Vide : mode Arrêt, comme avant.
+
 ### Découper la carte
 
 Par défaut, la carte affiche tout : l'en-tête, les pièces, la programmation du jour et le bouton « Ajouter une pièce ». Pour l'intégrer dans un tableau de bord existant, vous pouvez la découper en plusieurs cartes ([#4](https://github.com/kaaribou/climat-holm/issues/4)) :
@@ -245,7 +317,7 @@ Pour chaque pièce, la première règle qui s'applique l'emporte :
 | 6 | **Absence** | Température d'absence (ou arrêt de la clim) |
 | 7 | Pièce en **Manuel** | Consigne, mode et options du mode manuel |
 | 8 | Consigne temporaire (+/-, créneau suivant) | Jusqu'au prochain créneau |
-| 9 | **Planning** du profil actif | Créneau en cours |
+| 9 | **Planning** : journée type du jour (pièces en journées types) ou profil actif, de la saison si les plannings sont séparés | Créneau en cours |
 
 Climat HOLM n'envoie une commande que lorsque quelque chose change, et respecte les limites de chaque appareil (températures mini / maxi, pas de réglage, modes et options disponibles).
 
@@ -255,7 +327,7 @@ Climat HOLM n'envoie une commande que lorsque quelque chose change, et respecte 
 
 | Entité | Rôle |
 |---|---|
-| `climate.holm_<pièce>` | Thermostat de la pièce : Auto / saison / Arrêt, consigne, préréglages Confort, Éco, Hors-gel, Absent et Boost. Attributs : source, fin de dérogation, prochain changement, fenêtre ouverte, profil |
+| `climate.holm_<pièce>` | Thermostat de la pièce : Auto / saison / Arrêt, consigne, préréglages Confort, Éco, Hors-gel, Absent et Boost. Attributs : source, fin de dérogation, prochain changement, fenêtre ouverte, profil, saison, journée type (`daytype`) |
 | `switch.climat_holm_programmation` | Active / met en pause toute la programmation |
 | `switch.climat_holm_absence` | Mode absence |
 | `switch.climat_holm_tout_arreter` | Arrêt général |
@@ -304,6 +376,8 @@ Depuis la carte (⚙️) ou **Paramètres → Appareils et services → Climat H
 | Arrêter la clim pendant une absence | oui |
 | Préréglages Confort · Éco · Hors-gel (chauffage) | 19,5 · 17 · 7 °C |
 | Préréglages Confort · Éco (clim) | 24 · 26 °C |
+| Journées types, entité de contexte, table et journée par défaut (carte, ⚙️) | aucune |
+| Saison suivant une entité (carte, ⚙️) | non |
 
 ---
 

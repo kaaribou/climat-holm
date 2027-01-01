@@ -114,6 +114,8 @@ class RoomClimate(ClimatEntity, ClimateEntity):
             "next_temperature": st["next_temp"],
             "window_open": st["window_open"],
             "profile": self.mgr.glob.get("profile"),
+            "season": self.mgr.glob.get("season"),
+            "daytype": st.get("daytype"),
             "climates": self.room.get("climates"),
         }
 

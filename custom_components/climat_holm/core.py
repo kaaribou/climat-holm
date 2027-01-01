@@ -34,7 +34,7 @@ from .const import (
     SEASON_HEAT,
     VERSION,
 )
-from .manager import HVAC_CHOICES, OPTIONS, ClimatManager, clean_opts, clean_week, next_slot, slot_is_off
+from .manager import HVAC_CHOICES, OPTIONS, ClimatManager, clean_day, clean_opts, clean_week, next_slot, slot_is_off
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.CLIMATE, Platform.SELECT, Platform.SWITCH]
@@ -316,7 +316,8 @@ def _register_services(hass: HomeAssistant) -> None:
 def _register_ws(hass: HomeAssistant) -> None:
     if hass.data.get(_WS_KEY):
         return
-    for fn in (ws_data, ws_subscribe, ws_room_save, ws_room_delete, ws_schedule, ws_action, ws_global, ws_profile, ws_settings, ws_import):
+    for fn in (ws_data, ws_subscribe, ws_room_save, ws_room_delete, ws_schedule, ws_action, ws_global, ws_profile, ws_settings, ws_import,
+               ws_daytype, ws_daytype_schedule):
         websocket_api.async_register_command(hass, fn)
     hass.data[_WS_KEY] = True
 
@@ -330,6 +331,7 @@ def _payload(hass: HomeAssistant) -> dict:
         "version": VERSION,
         "settings": mgr.settings,
         "profiles": mgr.data["profiles"],
+        "daytypes": mgr.data.get("daytypes") or [],
         "global": mgr.glob,
         "rooms": rooms,
         "days": DAYS,
@@ -384,6 +386,13 @@ ROOM_SCHEMA = vol.Schema({
     vol.Optional("sensor_regulate"): bool,
     vol.Optional("windows"): [str],
     vol.Optional("opts"): vol.Any(None, dict),
+    # #5
+    vol.Optional("plan"): vol.In(["week", "daytypes"]),
+    vol.Optional("split_seasons"): bool,
+    vol.Optional("context_entity"): vol.Any(None, str),
+    vol.Optional("context_map"): vol.Any(None, {str: str}),
+    vol.Optional("context_default"): vol.Any(None, str),
+    vol.Optional("off_temp"): vol.Any(None, vol.Coerce(float)),
 }, extra=vol.REMOVE_EXTRA)
 
 
@@ -399,7 +408,13 @@ async def ws_room_save(hass, connection, msg) -> None:
         room = mgr.room(cfg["id"])
         renamed = room["name"] != cfg["name"]
         cfg["opts"] = clean_opts(cfg.get("opts"))
+        if "context_map" in cfg:
+            cfg["context_map"] = cfg["context_map"] or {}
+        split_on = cfg.get("split_seasons") and not room.get("split_seasons")
         room.update({k: v for k, v in cfg.items() if k != "id"})
+        if split_on:
+            mgr.enable_split(room)   # plannings clim : copie du chauffage au départ
+        mgr._fix_room(room)  # noqa: SLF001
         await mgr.async_changed(retrack=True)
         if renamed:
             await _reload(hass)
@@ -432,6 +447,7 @@ async def ws_room_delete(hass, connection, msg) -> None:
     vol.Required("type"): f"{DOMAIN}/schedule",
     vol.Required("room_id"): str,
     vol.Optional("profile"): str,
+    vol.Optional("season"): vol.In([SEASON_HEAT, SEASON_COOL]),
     vol.Required("days"): dict,
     vol.Optional("apply_to"): [str],
 })
@@ -446,9 +462,91 @@ async def ws_schedule(hass, connection, msg) -> None:
     targets = [msg["room_id"]] + [r for r in msg.get("apply_to") or [] if r != msg["room_id"]]
     for rid in targets:
         room = mgr.room(rid)
-        room["schedules"][prof] = copy.deepcopy(week)
+        # #5 : plannings clim séparés
+        key = "schedules_cool" if msg.get("season") == SEASON_COOL and room.get("split_seasons") else "schedules"
+        room[key][prof] = copy.deepcopy(week)
         room["override"] = None
     await mgr.async_changed()
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): f"{DOMAIN}/daytype_schedule",
+    vol.Required("room_id"): str,
+    vol.Optional("season"): vol.In([SEASON_HEAT, SEASON_COOL]),
+    vol.Required("days"): dict,
+    vol.Optional("apply_to"): [str],
+})
+@websocket_api.async_response
+@_wrap
+async def ws_daytype_schedule(hass, connection, msg) -> None:
+    """Enregistre les journées types d'une pièce (#5), pour une saison, et éventuellement d'autres pièces."""
+    mgr = _manager(hass)
+    dts = mgr.data.get("daytypes") or []
+    days = {n: clean_day(v) for n, v in (msg["days"] or {}).items() if n in dts}
+    targets = [msg["room_id"]] + [r for r in msg.get("apply_to") or [] if r != msg["room_id"]]
+    for rid in targets:
+        room = mgr.room(rid)
+        season = "cool" if msg.get("season") == SEASON_COOL and room.get("split_seasons") else "heat"
+        room.setdefault("dt", {}).setdefault(season, {}).update(copy.deepcopy(days))
+        room["override"] = None
+    await mgr.async_changed()
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): f"{DOMAIN}/daytype",
+    vol.Required("op"): vol.In(["add", "rename", "delete"]),
+    vol.Required("name"): vol.All(str, vol.Length(min=1, max=30)),
+    vol.Optional("new_name"): vol.All(str, vol.Length(min=1, max=30)),
+    vol.Optional("source"): str,
+})
+@websocket_api.async_response
+@_wrap
+async def ws_daytype(hass, connection, msg) -> None:
+    """Crée, renomme ou supprime une journée type (#5) ; les tables de correspondance suivent."""
+    mgr = _manager(hass)
+    dts = mgr.data.setdefault("daytypes", [])
+    s = mgr.settings
+    name = msg["name"].strip()
+    maps = [s] + list(mgr.data["rooms"])
+
+    def remap(fn) -> None:
+        for m in maps:
+            m["context_map"] = {k: v2 for k, v in (m.get("context_map") or {}).items() if (v2 := fn(v))}
+            m["context_default"] = fn(m.get("context_default")) if m.get("context_default") else None
+
+    if msg["op"] == "add":
+        if name in dts:
+            raise HomeAssistantError("Cette journée type existe déjà")
+        src = msg.get("source")
+        dts.append(name)
+        for r in mgr.data["rooms"]:
+            for season in ("heat", "cool"):
+                days = r.setdefault("dt", {}).setdefault(season, {})
+                days[name] = copy.deepcopy(days.get(src)) if src in days else None
+    elif msg["op"] == "rename":
+        new = (msg.get("new_name") or "").strip()
+        if name not in dts or not new or new in dts:
+            raise HomeAssistantError("Renommage impossible")
+        dts[dts.index(name)] = new
+        for r in mgr.data["rooms"]:
+            for season in ("heat", "cool"):
+                days = r.setdefault("dt", {}).setdefault(season, {})
+                if name in days:
+                    days[new] = days.pop(name)
+        remap(lambda v: new if v == name else v)
+    else:
+        if name not in dts:
+            raise HomeAssistantError("Journée type inconnue")
+        dts.remove(name)
+        for r in mgr.data["rooms"]:
+            for season in ("heat", "cool"):
+                (r.get("dt") or {}).get(season, {}).pop(name, None)
+        remap(lambda v: None if v == name else v)
+    for r in mgr.data["rooms"]:
+        mgr._fix_room(r)  # noqa: SLF001
+    await mgr.async_changed(retrack=True)
     connection.send_result(msg["id"])
 
 
@@ -540,7 +638,17 @@ async def ws_settings(hass, connection, msg) -> None:
     for k, v in msg["settings"].items():
         if k in allowed and v is not None:
             mgr.settings[k] = allowed[k](v)
-    await mgr.async_changed()
+    # #5 : entité de contexte de la maison et saison synchronisée sur une entité
+    for k in ("context_entity", "season_entity", "context_default"):
+        if k in msg["settings"]:
+            v = msg["settings"][k]
+            mgr.settings[k] = str(v) if v else None
+    if "context_map" in msg["settings"]:
+        dts = mgr.data.get("daytypes") or []
+        mgr.settings["context_map"] = {str(k): str(v) for k, v in (msg["settings"]["context_map"] or {}).items() if v in dts and str(k).strip()}
+    if "season_map" in msg["settings"]:
+        mgr.settings["season_map"] = {str(k): v for k, v in (msg["settings"]["season_map"] or {}).items() if v in (SEASON_HEAT, SEASON_COOL) and str(k).strip()}
+    await mgr.async_changed(retrack=True)
     connection.send_result(msg["id"])
 
 

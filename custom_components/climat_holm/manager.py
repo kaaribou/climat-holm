@@ -16,6 +16,10 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    DEFAULT_CONTEXT,
+    DEFAULT_DAYTYPE_DAY,
+    PLAN_DAYTYPES,
+    PLAN_WEEK,
     SENSOR_INTERVAL,
     SENSOR_MAX_OFFSET,
     DAYS,
@@ -90,6 +94,17 @@ def clean_week(days: dict) -> dict:
     return {d: clean_day((days or {}).get(d, [])) for d in DAYS}
 
 
+def with_midnight(day: list[dict]) -> list[dict]:
+    """Journée type (#5) : avant son premier créneau, la pièce est à l'arrêt (sauf créneau à 00:00).
+
+    Une journée type ne dépend pas de la veille : on ne sait pas quelle journée type il faisait hier.
+    """
+    day = list(day or [])
+    if not day or day[0]["t"] != "00:00":
+        day = [{"t": "00:00", "off": True}, *day]
+    return day
+
+
 def slot_at(week: dict, now: datetime) -> tuple[dict | None, datetime | None]:
     """Créneau actif à `now` (en remontant aux jours précédents) et son début."""
     cur_min = now.hour * 60 + now.minute
@@ -149,8 +164,9 @@ class ClimatManager:
         first = raw is None
         raw = raw or {}
         self.data = {
-            "settings": {**DEFAULT_SETTINGS, **(raw.get("settings") or {})},
+            "settings": {**DEFAULT_SETTINGS, **copy.deepcopy(DEFAULT_CONTEXT), **(raw.get("settings") or {})},
             "profiles": raw.get("profiles") or [DEFAULT_PROFILE],
+            "daytypes": raw.get("daytypes") or [],
             "global": {
                 "running": False,
                 "profile": None,
@@ -190,6 +206,20 @@ class ClimatManager:
         room["opts"] = clean_opts(room["opts"])
         room.setdefault("manual_hvac", None)
         room.setdefault("manual_opts", {})
+        # #5 : planning par journées types, plannings séparés chauffage / clim, contexte propre, arrêt par consigne
+        if room.get("plan") not in (PLAN_WEEK, PLAN_DAYTYPES):
+            room["plan"] = PLAN_WEEK
+        room["split_seasons"] = bool(room.get("split_seasons"))
+        room.setdefault("context_entity", None)
+        room.setdefault("context_map", {})
+        room.setdefault("context_default", None)
+        room.setdefault("off_temp", None)
+        dts = self.data.get("daytypes") or []
+        dt = room.setdefault("dt", {})
+        for season in ("heat", "cool"):
+            days = dt.get(season) if isinstance(dt.get(season), dict) else {}
+            dt[season] = {n: clean_day(days.get(n) if n in days else (dt.get("heat", {}).get(n) if season == "cool" and isinstance(dt.get("heat"), dict) else None) or copy.deepcopy(DEFAULT_DAYTYPE_DAY)) for n in dts}
+        room.setdefault("schedules_cool", {})
         for p in self.data["profiles"]:
             if p not in room["schedules"]:
                 room["schedules"][p] = clean_week(copy.deepcopy(DEFAULT_WEEK))
@@ -198,6 +228,16 @@ class ClimatManager:
                 del room["schedules"][p]
             else:
                 room["schedules"][p] = clean_week(room["schedules"][p])
+        sc = room["schedules_cool"]
+        for p in list(sc):
+            if p not in self.data["profiles"]:
+                del sc[p]
+            else:
+                sc[p] = clean_week(sc[p])
+        if room["split_seasons"]:
+            for p in self.data["profiles"]:
+                if p not in sc:
+                    sc[p] = copy.deepcopy(room["schedules"][p])   # plannings clim : copie du chauffage au départ
         return room
 
     @callback
@@ -219,9 +259,77 @@ class ClimatManager:
     def glob(self) -> dict:
         return self.data["global"]
 
-    def week(self, room: dict) -> dict:
+    def week(self, room: dict, season: str | None = None, daytype: str | None = None) -> dict:
+        """Planning de la semaine qui s'applique à la pièce.
+
+        Par journées types (#5) : la journée type du jour, la même pour chaque jour de la semaine.
+        Plannings séparés chauffage / clim : ceux de la saison.
+        """
+        season = season or self.glob.get("season", SEASON_HEAT)
+        cool = bool(room.get("split_seasons")) and season == SEASON_COOL
+        if room.get("plan") == PLAN_DAYTYPES:
+            name = daytype or self.daytype(room)
+            day = with_midnight(((room.get("dt") or {}).get("cool" if cool else "heat") or {}).get(name) or []) if name else []
+            return {d: day for d in DAYS}
         prof = self.glob["profile"]
-        return room["schedules"].get(prof) or room["schedules"].get(self.data["profiles"][0]) or {}
+        first = self.data["profiles"][0]
+        if cool:
+            sc = room.get("schedules_cool") or {}
+            if sc.get(prof) or sc.get(first):
+                return sc.get(prof) or sc.get(first)
+        return room["schedules"].get(prof) or room["schedules"].get(first) or {}
+
+    def enable_split(self, room: dict) -> None:
+        """Plannings séparés chauffage / clim (#5) : au départ, les plannings clim sont une copie du chauffage."""
+        room["dt"]["cool"] = copy.deepcopy(room["dt"].get("heat") or {})
+        room["schedules_cool"] = copy.deepcopy(room["schedules"])
+        room["split_seasons"] = True
+
+    def context(self, room: dict) -> tuple[str | None, dict, str | None]:
+        """Entité de contexte de la pièce (la sienne, sinon celle de la maison), sa table et sa journée par défaut."""
+        if room.get("context_entity"):
+            return room["context_entity"], room.get("context_map") or {}, room.get("context_default")
+        s = self.settings
+        return s.get("context_entity"), s.get("context_map") or {}, s.get("context_default")
+
+    def daytype(self, room: dict) -> str | None:
+        """Journée type du jour pour la pièce (#5), d'après l'état de son entité de contexte."""
+        dts = self.data.get("daytypes") or []
+        if not dts:
+            return None
+        ent, mp, dflt = self.context(room)
+        st = self.hass.states.get(ent) if ent else None
+        if st is not None and st.state not in (STATE_UNAVAILABLE, STATE_UNKNOWN):
+            v = mp.get(st.state)
+            if v is None:
+                low = {str(k).strip().lower(): n for k, n in mp.items()}
+                v = low.get(str(st.state).strip().lower())
+            if v in dts:
+                return v
+            if st.state in dts:          # l'entité donne directement le nom d'une journée type
+                return st.state
+        return dflt if dflt in dts else dts[0]
+
+    def season_from_entity(self) -> str | None:
+        """Saison donnée par une entité externe (#5), ou None."""
+        s = self.settings
+        ent = s.get("season_entity")
+        st = self.hass.states.get(ent) if ent else None
+        if st is None or st.state in (STATE_UNAVAILABLE, STATE_UNKNOWN):
+            return None
+        mp = s.get("season_map") or {}
+        v = mp.get(st.state)
+        if v is None:
+            low = {str(k).strip().lower(): n for k, n in mp.items()}
+            v = low.get(str(st.state).strip().lower())
+        if v is None and st.state in (SEASON_HEAT, SEASON_COOL):
+            v = st.state
+        return v if v in (SEASON_HEAT, SEASON_COOL) else None
+
+    def _context_entities(self) -> set[str]:
+        out = {self.settings.get("context_entity"), self.settings.get("season_entity")}
+        out.update(r.get("context_entity") for r in self.data["rooms"])
+        return {e for e in out if e}
 
     # ------------------------------------------------------------ écouteurs
     @callback
@@ -259,6 +367,7 @@ class ClimatManager:
             watched.update(r.get("climates") or [])
             if r.get("temp_sensor"):
                 watched.add(r["temp_sensor"])
+        watched.update(self._context_entities())
         if watched:
             self._room_unsubs.append(async_track_state_change_event(self.hass, list(watched), self._on_state))
 
@@ -271,7 +380,7 @@ class ClimatManager:
     def _on_state(self, event: Event) -> None:
         eid = event.data.get(ATTR_ENTITY_ID)
         is_window = any(eid in (r.get("windows") or []) for r in self.data["rooms"])
-        if is_window:
+        if is_window or eid in self._context_entities():   # #5 : la journée type ou la saison change tout de suite
             self.hass.async_create_task(self.async_evaluate())
         else:
             self.notify()
@@ -305,6 +414,8 @@ class ClimatManager:
             "next_at": nxt_at.isoformat() if nxt_at else None, "next_temp": slot_value(nxt), "next_off": bool(nxt and nxt.get("off")),
             "next_hvac": (nxt or {}).get("hvac"), "slot_hvac": (cur or {}).get("hvac"),
             "window_open": False, "opts": {},
+            "plan": room.get("plan", PLAN_WEEK), "season": season,
+            "daytype": self.daytype(room) if room.get("plan") == PLAN_DAYTYPES else None,
         }
         room_opts = clean_opts(room.get("opts"))
 
@@ -385,6 +496,11 @@ class ClimatManager:
     # ------------------------------------------------------------ pilotage
     async def async_evaluate(self, force: bool = False) -> None:
         now = dt_util.now()
+        # #5 : saison synchronisée sur une entité externe (centrale commune…)
+        season = self.season_from_entity()
+        if season and season != self.glob.get("season"):
+            self.glob["season"] = season
+            self.save()
         for room in list(self.data["rooms"]):
             want = self.compute(room, now)
             rt = self.runtime.setdefault(room["id"], {})
@@ -464,6 +580,13 @@ class ClimatManager:
                 hvac = "auto" if "auto" in modes else "heat_cool" if "heat_cool" in modes else hvac
             call = self.hass.services.async_call
             try:
+                # #5 : arrêt par consigne (centrale commune) : l'appareil garde son mode, on envoie la consigne d'arrêt
+                off_temp = room.get("off_temp")
+                if want["hvac"] == "off" and off_temp is not None and st.state != HVACMode.OFF and "temperature" in st.attributes:
+                    cur_t = st.attributes.get("temperature")
+                    if cur_t is None or abs(float(cur_t) - float(off_temp)) > 0.01:
+                        await call("climate", "set_temperature", {ATTR_ENTITY_ID: eid, "temperature": float(off_temp)}, blocking=True)
+                    continue
                 if hvac == "off" or hvac not in modes:
                     if st.state != HVACMode.OFF:
                         await call("climate", "set_hvac_mode", {ATTR_ENTITY_ID: eid, "hvac_mode": HVACMode.OFF}, blocking=True)

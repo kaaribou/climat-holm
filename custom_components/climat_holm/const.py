@@ -5,7 +5,7 @@ from typing import Final
 
 DOMAIN: Final = "climat_holm"
 NAME: Final = "Climat HOLM"
-VERSION: Final = "1.4.0"
+VERSION: Final = "1.6.0"
 
 CARD_FILENAME: Final = "holm-climat-card.js"
 CARD_URL_PATH: Final = "/climat_holm/holm-climat-card.js"
@@ -36,6 +36,19 @@ DEFAULT_SETTINGS: Final = {
     "cool_comfort_temp": 24.0,
     "cool_eco_temp": 26.0,
 }
+
+# Journées types (#5) : l'entité de contexte de la maison et la saison synchronisée sur une entité
+DEFAULT_CONTEXT: Final = {
+    "context_entity": None,     # entité qui donne la journée type (ex. sensor.profil_journee)
+    "context_map": {},          # état de l'entité -> journée type
+    "context_default": None,    # journée type si l'entité est indisponible ou l'état inconnu
+    "season_entity": None,      # entité qui donne la saison (ex. climate.centrale)
+    "season_map": {},           # état de l'entité -> "heat" / "cool"
+}
+PLAN_WEEK: Final = "week"
+PLAN_DAYTYPES: Final = "daytypes"
+# journée proposée pour une nouvelle journée type
+DEFAULT_DAYTYPE_DAY: Final = [{"t": "06:30", "temp": 19.5}, {"t": "22:30", "off": True}]
 
 # Préréglages des thermostats de pièce (#3), utilisables même si l'appareil n'en a pas
 PRESETS: Final = ["comfort", "eco", "frost", "away"]
