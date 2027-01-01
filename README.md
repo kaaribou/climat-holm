@@ -35,7 +35,12 @@ Climat HOLM est une intégration **Home Assistant** qui pilote vos radiateurs, p
 | ![Saison clim](docs/images/clim.png) | ![Options d'un créneau](docs/images/options.png) |
 
 
-### 🆕 Nouveautés de la 1.6.0
+### 🆕 Nouveautés de la 1.6.1
+
+- 🌡️ **Installations en degrés Fahrenheit** (relecture HACS) : Climat HOLM garde ses plannings et préréglages en °C, et convertit maintenant vers l'unité de votre Home Assistant (°C ou °F) les consignes envoyées aux appareils, ainsi que leurs bornes. Les températures lues sur les appareils et sur la sonde (dans sa propre unité) sont ramenées en °C, y compris dans le graphique de la journée. Rien ne change sur une installation en °C.
+- 🧹 Supprimer une pièce supprime aussi son appareil dans Home Assistant (il restait un appareil vide).
+
+### Nouveautés de la 1.6.0
 
 - 🗓️ **Journées types pilotées par Home Assistant** ([#5](https://github.com/kaaribou/climat-holm/issues/5), idée de kurtenweb) : Travail, Veille de repos, Repos… Une entité de Home Assistant choisit la journée du jour, pour toute la maison ou pièce par pièce (mode Invité, présence…). Voir [Journées types](#journées-types).
 - ❄️ **Plannings séparés chauffage / clim** et **saison qui suit une entité** (une centrale commune…). Voir [Chauffage et clim](#chauffage-et-clim--plannings-séparés).

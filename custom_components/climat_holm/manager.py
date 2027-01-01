@@ -9,11 +9,12 @@ from datetime import datetime, timedelta
 from typing import Any, Callable
 
 from homeassistant.components.climate import HVACMode
-from homeassistant.const import ATTR_ENTITY_ID, STATE_UNAVAILABLE, STATE_UNKNOWN
+from homeassistant.const import ATTR_ENTITY_ID, STATE_UNAVAILABLE, STATE_UNKNOWN, UnitOfTemperature
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers.event import async_track_state_change_event, async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
+from homeassistant.util.unit_conversion import TemperatureConverter
 
 from .const import (
     DEFAULT_CONTEXT,
@@ -517,15 +518,45 @@ class ClimatManager:
                 rt["sig"] = sig
         self.notify()
 
+    # ------------------------------------------------------------ unités (relecture HACS)
+    # Tout est en °C à l'intérieur de Climat HOLM. Les thermostats de Home Assistant donnent et attendent leurs
+    # températures dans l'unité du système (°C ou °F), une sonde dans sa propre unit_of_measurement :
+    # on convertit à l'entrée et juste avant d'envoyer une consigne.
+    @property
+    def _sys_unit(self) -> str:
+        return self.hass.config.units.temperature_unit
+
+    @staticmethod
+    def _conv(value, from_unit: str | None, to_unit: str) -> float | None:
+        if value is None:
+            return None
+        try:
+            v = float(value)
+        except (TypeError, ValueError):
+            return None
+        if not from_unit or from_unit == to_unit or from_unit not in TemperatureConverter.VALID_UNITS:
+            return v
+        return TemperatureConverter.convert(v, from_unit, to_unit)
+
+    def _dev_c(self, value) -> float | None:
+        """Température lue sur un thermostat (unité du système) → °C."""
+        return self._conv(value, self._sys_unit, UnitOfTemperature.CELSIUS)
+
+    def _c_dev(self, value) -> float | None:
+        """Consigne en °C → unité du système, pour climate.set_temperature."""
+        return self._conv(value, UnitOfTemperature.CELSIUS, self._sys_unit)
+
+    def _step_c(self, st) -> float:
+        """Pas de consigne de l'appareil, exprimé en °C."""
+        step = float(st.attributes.get("target_temp_step") or (1.0 if self._sys_unit == UnitOfTemperature.FAHRENHEIT else 0.5))
+        return step / 1.8 if self._sys_unit == UnitOfTemperature.FAHRENHEIT else step
+
     def _sensor_temp(self, room: dict) -> float | None:
         ts = room.get("temp_sensor")
         st = self.hass.states.get(ts) if ts else None
         if st is None or st.state in (STATE_UNAVAILABLE, STATE_UNKNOWN):
             return None
-        try:
-            return float(st.state)
-        except (TypeError, ValueError):
-            return None
+        return self._conv(st.state, st.attributes.get("unit_of_measurement"), UnitOfTemperature.CELSIUS)
 
     def _sensor_offsets(self, room: dict, want: dict, now: datetime) -> dict:
         """Correction par appareil = température lue par l'appareil − température de la sonde (#2).
@@ -542,11 +573,11 @@ class ClimatManager:
         out: dict[str, float] = {}
         for eid in room.get("climates") or []:
             st = self.hass.states.get(eid)
-            dev = st.attributes.get("current_temperature") if st else None
+            dev = self._dev_c(st.attributes.get("current_temperature")) if st else None
             if sensor is None or dev is None:
                 store.pop(eid, None)  # sonde ou appareil sans mesure : consigne normale
                 continue
-            step = float(st.attributes.get("target_temp_step") or 0.5)
+            step = self._step_c(st)
             cand = max(-SENSOR_MAX_OFFSET, min(SENSOR_MAX_OFFSET, float(dev) - sensor))
             cand = round(round(cand / step) * step, 2)
             prev = store.get(eid)
@@ -584,8 +615,9 @@ class ClimatManager:
                 off_temp = room.get("off_temp")
                 if want["hvac"] == "off" and off_temp is not None and st.state != HVACMode.OFF and "temperature" in st.attributes:
                     cur_t = st.attributes.get("temperature")
-                    if cur_t is None or abs(float(cur_t) - float(off_temp)) > 0.01:
-                        await call("climate", "set_temperature", {ATTR_ENTITY_ID: eid, "temperature": float(off_temp)}, blocking=True)
+                    off_dev = self._round_dev(st, self._c_dev(off_temp))   # consigne d'arrêt (°C) dans l'unité du système
+                    if cur_t is None or abs(float(cur_t) - off_dev) > 0.01:
+                        await call("climate", "set_temperature", {ATTR_ENTITY_ID: eid, "temperature": off_dev}, blocking=True)
                     continue
                 if hvac == "off" or hvac not in modes:
                     if st.state != HVACMode.OFF:
@@ -624,18 +656,23 @@ class ClimatManager:
             return
         await self.hass.services.async_call("climate", service, {ATTR_ENTITY_ID: eid, field: value}, blocking=True)
 
-    @staticmethod
-    def _clamp(st, temp: float | None) -> float | None:
+    def _round_dev(self, st, temp: float) -> float:
+        """Arrondit une valeur (unité du système) au pas de l'appareil."""
+        step = float(st.attributes.get("target_temp_step") or (1.0 if self._sys_unit == UnitOfTemperature.FAHRENHEIT else 0.5))
+        return round(round(temp / step) * step, 2)
+
+    def _clamp(self, st, temp: float | None) -> float | None:
+        """Consigne en °C → valeur à envoyer à l'appareil : unité du système, bornée à min_temp / max_temp, au pas de l'appareil."""
         if temp is None:
             return None
+        temp = self._c_dev(temp)
         lo = st.attributes.get("min_temp")
         hi = st.attributes.get("max_temp")
-        step = float(st.attributes.get("target_temp_step") or 0.5)
         if lo is not None:
             temp = max(float(lo), temp)
         if hi is not None:
             temp = min(float(hi), temp)
-        return round(round(temp / step) * step, 2)
+        return self._round_dev(st, temp)
 
     # ------------------------------------------------------------ infos pièce
     def room_state(self, room: dict) -> dict:
@@ -648,18 +685,17 @@ class ClimatManager:
                 continue
             if st.state != "off":
                 units_on += 1
-            if st.attributes.get("current_temperature") is not None:
-                temps.append(float(st.attributes["current_temperature"]))
+            if (t := self._dev_c(st.attributes.get("current_temperature"))) is not None:
+                temps.append(t)
             if st.attributes.get("hvac_action"):
                 actions.append(st.attributes["hvac_action"])
         current = None
         hum = None
         ts = room.get("temp_sensor")
         if ts and (st := self.hass.states.get(ts)):
-            try:
-                current = float(st.state)
-            except (TypeError, ValueError):
-                current = None
+            current = self._conv(st.state, st.attributes.get("unit_of_measurement"), UnitOfTemperature.CELSIUS)
+            if current is not None:
+                current = round(current, 1)
         if current is None and temps:
             current = round(sum(temps) / len(temps), 1)
         action = "heating" if "heating" in actions else "cooling" if "cooling" in actions else ("idle" if units_on else "off")

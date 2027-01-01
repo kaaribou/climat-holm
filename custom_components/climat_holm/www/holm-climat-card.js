@@ -292,7 +292,7 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.6.0";
+  const VERSION = "1.6.1";
   const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof v === "string" ? _(v) : v && typeof v === "object" ? _T(v) : v; } });
   const DAY_S_RAW = { mon: _("Lun"), tue: _("Mar"), wed: _("Mer"), thu: _("Jeu"), fri: _("Ven"), sat: _("Sam"), sun: _("Dim") };
@@ -698,15 +698,18 @@ const _T = (o) => new Proxy(o, { get: (t, k) => { const v = t[k]; return typeof 
         const d0 = new Date(); d0.setHours(0, 0, 0, 0);
         const res = await this._hass.callWS({ type: "history/history_during_period", start_time: d0.toISOString(), entity_ids: ids, minimal_response: false, no_attributes: false, significant_changes_only: false });
         const data = {};
+        // relecture HACS : Home Assistant donne ces températures dans l'unité du système ; le graphique est en °C
+        const isF = /F/i.test((this._hass.config && this._hass.config.unit_system && this._hass.config.unit_system.temperature) || "");
+        const toC = (x) => (isF ? Math.round(((x - 32) / 1.8) * 10) / 10 : x);
         for (const id of ids) {
           data[id] = (res[id] || []).map((h) => {
-            const v = h.a && h.a.current_temperature != null ? Number(h.a.current_temperature) : null;
+            const v = h.a && h.a.current_temperature != null ? toC(Number(h.a.current_temperature)) : null;
             const t = new Date(((h.lu || h.lc) || 0) * 1000);
             const m = Math.max(0, (t - d0) / 60000);
             return v == null || isNaN(v) ? null : { m: Math.min(1440, m), v };
           }).filter(Boolean);
           const cur = this._hass.states[id], cv = cur && cur.attributes.current_temperature;
-          if (cv != null) data[id].push({ m: nowMin(), v: Number(cv) });
+          if (cv != null) data[id].push({ m: nowMin(), v: toC(Number(cv)) });
         }
         this._dh = { key, at: Date.now(), data };
         if (this._view.name === "home") this._render();

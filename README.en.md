@@ -36,7 +36,12 @@ Climat HOLM is a **Home Assistant** integration that drives your heaters, heat p
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.6.0
+### 🆕 What's new in 1.6.1
+
+- 🌡️ **Fahrenheit installations** (HACS review): Climat HOLM keeps its schedules and presets in °C, and now converts the setpoints sent to devices, and their limits, to your Home Assistant unit (°C or °F). Temperatures read from devices and from the room sensor (in its own unit) are brought back to °C, including in the day chart. Nothing changes on a °C installation.
+- 🧹 Deleting a room also deletes its device in Home Assistant (an empty device was left behind).
+
+### What's new in 1.6.0
 
 - 🗓️ **Day types driven by Home Assistant** ([#5](https://github.com/kaaribou/climat-holm/issues/5), idea by kurtenweb): Work day, Before a day off, Day off… A Home Assistant entity picks today's day type, for the whole house or room by room (guest mode, presence…). See [Day types](#day-types).
 - ❄️ **Separate heating / cooling schedules** and a **season that follows an entity** (a shared central unit…). See [Heating and cooling](#heating-and-cooling-separate-schedules).

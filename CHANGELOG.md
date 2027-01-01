@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1
+- **Unités** (relecture HACS, [hacs/default#16765](https://github.com/hacs/default/pull/16765)) : °C à l'intérieur, conversion aux bords avec `TemperatureConverter` : consignes (y compris la consigne d'arrêt `off_temp`) converties vers `hass.config.units.temperature_unit` juste avant `climate.set_temperature`, comparées à la consigne actuelle dans la même unité, bornées à `min_temp` / `max_temp` et arrondies au pas de l'appareil dans cette unité ; `current_temperature` des appareils et sonde (selon son `unit_of_measurement`) ramenés en °C (correction d'après la sonde, température de la pièce) ; graphique de la journée de la carte en °C sur une installation en °F.
+- **Suppression d'une pièce** : l'appareil de la pièce est retiré du registre des appareils.
+- Tests : installation en °F (`tests/test_units.py`).
+
 ## 1.6.0
 - **Journées types pilotées par une entité** ([#5](https://github.com/kaaribou/climat-holm/issues/5)) : en plus du planning par jours de la semaine, une pièce peut suivre un **planning par journées types** (Travail, Veille de repos, Repos…), créées et nommées dans les réglages généraux. La journée du jour est choisie par une **entité de Home Assistant** (ex. `sensor.profil_journee`) : table « état → journée type » et journée par défaut si l'entité est indisponible. Changement pris en compte tout de suite. Une journée type ne dépend pas de la veille : avant son premier créneau, la pièce est à l'arrêt (sauf créneau à 00:00).
 - **Contexte propre à une pièce** : une pièce peut remplacer l'entité de la maison par la sienne, avec sa propre table (mode Invité pour la chambre d'amis, présence pour le garage…).

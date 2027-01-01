@@ -439,6 +439,12 @@ async def ws_room_delete(hass, connection, msg) -> None:
     eid = reg.async_get_entity_id("climate", DOMAIN, f"{DOMAIN}_room_{room['id']}")
     if eid:
         reg.async_remove(eid)
+    # relecture HACS : l'appareil de la pièce est supprimé aussi (sinon un appareil vide reste dans le registre)
+    from homeassistant.helpers import device_registry as dr
+
+    dreg = dr.async_get(hass)
+    if dev := dreg.async_get_device(identifiers={(DOMAIN, f"room_{room['id']}")}):
+        dreg.async_remove_device(dev.id)
     await mgr.async_changed(retrack=True)
     connection.send_result(msg["id"])
 
